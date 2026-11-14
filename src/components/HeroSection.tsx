@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, FileText, ExternalLink, RotateCw, Github, Linkedin, Shield } from 'lucide-react';
+import { ArrowRight, FileText, ExternalLink, Github, Linkedin, Shield } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface HeroSectionProps {
@@ -7,11 +7,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenResume }: HeroSectionProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
-
-  const handleCardClick = () => {
-    setIsFlipped((prev) => !prev);
-  };
+  const [showWorkstation, setShowWorkstation] = useState(false);
 
   return (
     <section id="home" className="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-neutral-900">
@@ -104,132 +100,28 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Stationary Hanging Lanyard ID Badge (Click to Flip Front/Back) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            
-            {/* Lanyard Strap & Clamp */}
-            <div className="flex flex-col items-center pointer-events-none select-none z-20 -mb-3">
-              <div className="w-8 h-16 bg-neutral-900 border-x border-neutral-700 flex items-center justify-center overflow-hidden">
-                <div className="rotate-90 text-[8px] font-mono font-semibold tracking-widest text-neutral-400 uppercase whitespace-nowrap">
-                  MEDXPLOIT
-                </div>
-              </div>
-              <div className="w-10 h-3 bg-neutral-800 border border-neutral-600 rounded-sm" />
-              <div className="w-5 h-7 rounded-full border-2 border-neutral-300 -mt-1 z-10" />
-            </div>
-
-            {/* Flip Card Container */}
+          {/* Right Column: Clean Borderless Portrait (Swaps on Cursor Hover / Tap) */}
+          <div className="lg:col-span-5 flex items-center justify-center">
             <div
-              className="relative w-full max-w-[320px] sm:max-w-[340px] select-none"
-              style={{ perspective: 1200 }}
+              onMouseEnter={() => setShowWorkstation(true)}
+              onMouseLeave={() => setShowWorkstation(false)}
+              onClick={() => setShowWorkstation((prev) => !prev)}
+              className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer select-none"
+              title="Move cursor over image to switch photo"
             >
-              <div
-                onClick={handleCardClick}
-                className="relative w-full cursor-pointer"
-                style={{
-                  transformStyle: 'preserve-3d',
-                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                }}
-                title="Click badge to view back side"
-              >
-                {/* FRONT FACE */}
-                <div
-                  className="rounded-2xl bg-[#101010] border-2 border-red-600/80 p-3 flex flex-col justify-between"
-                  style={{
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
-                  }}
-                >
-                  <div className="w-full flex items-center justify-center -mt-0.5 mb-2">
-                    <div className="w-12 h-2.5 rounded-full bg-[#070707] border border-neutral-800" />
-                  </div>
-
-                  <div className="rounded-xl bg-[#070707] border border-neutral-800 p-3 flex flex-col justify-between">
-                    <div className="flex items-center justify-between pb-2 border-b border-neutral-800 text-[10px] font-mono">
-                      <span className="bg-red-600 text-white px-2 py-0.5 rounded font-semibold uppercase">
-                        Security Analyst
-                      </span>
-                      <span className="text-neutral-400">Aptech Certified</span>
-                    </div>
-
-                    <div className="relative aspect-[3/3.6] rounded-lg overflow-hidden bg-black border border-neutral-800 my-3">
-                      <img
-                        src={PERSONAL_INFO.portraitImage}
-                        alt="Muhammed Abdulazeez"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white text-neutral-950 rounded-md p-2">
-                        <div className="text-xs font-bold font-display truncate">
-                          MUHAMMED O. ABDULAZEEZ
-                        </div>
-                        <div className="text-[10px] font-mono text-neutral-600">
-                          Cloud Security · Ethical Hacking
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                      <span className="text-white font-semibold">ID: 022379</span>
-                      <span className="text-red-500 flex items-center gap-1">
-                        <RotateCw className="w-3 h-3" />
-                        <span>Flip Badge</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* BACK FACE */}
-                <div
-                  className="rounded-2xl bg-[#101010] border-2 border-white/80 p-3 absolute inset-0 flex flex-col justify-between"
-                  style={{
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg)',
-                  }}
-                >
-                  <div className="w-full flex items-center justify-center -mt-0.5 mb-2">
-                    <div className="w-12 h-2.5 rounded-full bg-[#070707] border border-neutral-800" />
-                  </div>
-
-                  <div className="rounded-xl bg-[#070707] border border-neutral-800 p-3 flex flex-col justify-between h-full">
-                    <div className="w-full h-6 bg-neutral-900 rounded border border-neutral-800 mb-2" />
-
-                    <div className="relative aspect-[3/3.6] rounded-lg overflow-hidden bg-black border border-neutral-800 my-1">
-                      <img
-                        src={PERSONAL_INFO.workstationImage}
-                        alt="Muhammed Abdulazeez at workstation"
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-neutral-950/95 rounded-md p-2 border border-neutral-800 text-[10px] font-mono text-neutral-300">
-                        <div>Tools: Burp Suite · Kali · Docker</div>
-                        <div className="text-red-500">Status: Open to Work</div>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                      <span>Reverse</span>
-                      <span className="text-white flex items-center gap-1">
-                        <RotateCw className="w-3 h-3" />
-                        <span>Show Front</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <img
+                src={showWorkstation ? PERSONAL_INFO.workstationImage : PERSONAL_INFO.portraitImage}
+                alt={
+                  showWorkstation
+                    ? 'Muhammed Abdulazeez working at his security workstation'
+                    : 'Muhammed Abdulazeez portrait'
+                }
+                className="w-full h-full object-cover object-top"
+                referrerPolicy="no-referrer"
+              />
+              {/* Soft bottom edge fade into page background */}
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070707] to-transparent pointer-events-none" />
             </div>
-
-            <button
-              type="button"
-              onClick={handleCardClick}
-              className="mt-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-xs font-mono text-neutral-300 cursor-pointer"
-            >
-              <RotateCw className="w-3.5 h-3.5 text-red-500" />
-              <span>{isFlipped ? 'Show Front' : 'Flip Badge'}</span>
-            </button>
           </div>
         </div>
 

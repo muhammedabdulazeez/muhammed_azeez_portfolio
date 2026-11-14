@@ -42,7 +42,7 @@ export const PERSONAL_INFO = {
   obfuscatedEmail: 'muhammed [at] medxploit.sec',
   location: 'Lagos, Nigeria · Open to Remote & Relocation',
   availability: 'Available for Full-Time, Junior Roles & Internships',
-  portraitImage: '/assets/aistudio/portrait_d5fda6fa.jpg',
+  portraitImage: '/assets/aistudio/Modern_Glass_Building_Portrait_e24bf81d.png',
   workstationImage: '/assets/aistudio/WhatsApp_Image_2026-11-10_at_12.27.23_464e322f.jpeg',
   githubProfile: 'https://github.com/muhammedabdulazeez',
   githubProjects: 'https://github.com/muhammedabdulazeez/projects',
