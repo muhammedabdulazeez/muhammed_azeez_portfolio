@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO, TEACHING_TOPICS } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 interface AboutSectionProps {
   onOpenResume: () => void;
@@ -11,28 +12,25 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Background & Direct Value */}
-          <div className="lg:col-span-7 space-y-6">
+          <Reveal className="lg:col-span-7 space-y-6">
             <div>
               <p className="font-mono text-xs font-semibold text-red-600 tracking-wide">
                 Background & Approach
               </p>
               <h2
-                className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950"
+                className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950"
                 style={{ textWrap: 'balance' }}
               >
                 Practical Cloud Defense & Offensive Verification
               </h2>
             </div>
 
-            <div className="space-y-4 text-base text-neutral-700 leading-relaxed">
+            <div className="space-y-3 text-base text-neutral-700 leading-relaxed">
               <p>
-                My approach to cloud and application security is straightforward: verify every control empirically rather than assuming default configurations are safe.
+                I verify every security control in practice: scoping AWS/GCP IAM roles with Policy Analyzer, confirming VPC packet drops in Cloud Logging, and testing Keycloak OIDC + MFA routes.
               </p>
               <p>
-                Across AWS and Google Cloud labs, I scope IAM roles down to exact required permissions, verify access boundaries with Policy Analyzer, inspect VPC firewall packet drops in Cloud Logging, and pair web apps with centralized Keycloak OIDC + MFA so authorization checks hold under testing.
-              </p>
-              <p>
-                Alongside hands-on engineering, I teach core cloud security and ethical hacking concepts to learners and publish technical notes on{' '}
+                I also teach cloud defense and ethical hacking fundamentals and publish technical notes on{' '}
                 <a
                   href={PERSONAL_INFO.medium}
                   target="_blank"
@@ -83,19 +81,19 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
                 <ArrowUpRight className="w-4 h-4 text-red-600" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Teaching Experience & Core Topics */}
-          <div className="lg:col-span-5 bg-neutral-100 border border-neutral-200 rounded-xl p-6 sm:p-8 space-y-6">
+          <Reveal delayMs={100} className="lg:col-span-5 bg-neutral-100 border border-neutral-200 rounded-xl p-6 sm:p-8 space-y-6">
             <div>
               <p className="font-mono text-xs font-semibold text-red-600 tracking-wide">
                 Teaching & Mentorship
               </p>
               <h3 className="mt-2 font-display text-2xl font-bold text-neutral-950">
-                Cybersecurity Instruction Topics
+                Topics I Teach
               </h3>
               <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                Teaching complex security architecture reinforces clear documentation and team communication skills. Core topics I teach and demonstrate:
+                Core security subjects covered in sessions and labs:
               </p>
             </div>
 
@@ -123,7 +121,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
                 TryHackMe Profile <ArrowUpRight className="w-3.5 h-3.5 text-red-600" />
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

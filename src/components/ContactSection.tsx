@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Eye, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export function ContactSection() {
   const [emailRevealed, setEmailRevealed] = useState(false);
@@ -47,19 +48,19 @@ export function ContactSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Info & Verified Profiles */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal className="lg:col-span-5 space-y-8">
             <div>
               <p className="font-mono text-xs font-semibold text-red-500 tracking-wide">
                 Hire & Contact
               </p>
               <h2
-                className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
+                className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
                 style={{ textWrap: 'balance' }}
               >
-                Ready to Strengthen Your Security Posture
+                Get in Touch
               </h2>
               <p className="mt-4 text-base text-neutral-300 leading-relaxed">
-                Available for Full-Time Security Analyst, Junior Cloud Security Engineer, Penetration Tester, and Internship opportunities worldwide (Remote or Relocation).
+                Available immediately for Security Analyst, Junior Cloud Security, Pentester, or Internship roles (Remote or Relocation).
               </p>
             </div>
 
@@ -134,10 +135,10 @@ export function ContactSection() {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Direct Message Form */}
-          <div className="lg:col-span-7 bg-white text-neutral-950 rounded-xl p-6 sm:p-8 border border-neutral-200">
+          <Reveal delayMs={100} className="lg:col-span-7 bg-white text-neutral-950 rounded-xl p-6 sm:p-8 border border-neutral-200">
             <h3 className="font-display text-2xl font-bold text-neutral-950">
               Send a Direct Message
             </h3>
@@ -237,7 +238,7 @@ export function ContactSection() {
                 )}
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

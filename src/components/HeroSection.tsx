@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO, PROBLEMS_I_SOLVE } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -11,23 +12,26 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-20">
         {/* Editorial Kicker & Identity */}
         <div className="max-w-4xl">
-          <p className="text-sm font-mono font-medium text-red-500 tracking-wide">
+          <p className="hero-enter text-sm font-mono font-medium text-red-500 tracking-wide">
             {PERSONAL_INFO.name} · {PERSONAL_INFO.role}
           </p>
 
           <h1
-            className="mt-4 font-display font-extrabold tracking-tight text-white leading-[1.06]"
-            style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
+            className="hero-enter-1 mt-4 font-display font-bold tracking-tight text-white leading-[1.08]"
+            style={{ fontSize: 'clamp(2.35rem, 4.8vw, 4rem)', textWrap: 'balance' }}
           >
-            {PERSONAL_INFO.headline}
+            Closing cloud security gaps{' '}
+            <span className="italic font-semibold text-red-500">
+              before attackers find them.
+            </span>
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl">
+          <p className="hero-enter-2 mt-5 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
             {PERSONAL_INFO.bio}
           </p>
 
           {/* Primary & Secondary Actions */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="hero-enter-3 mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
               className="inline-flex items-center justify-center min-h-11 px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
@@ -79,7 +83,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         </div>
 
         {/* How I Solve Your Team's Security Problems Matrix */}
-        <div className="mt-14 pt-10 border-t border-neutral-800">
+        <Reveal delayMs={80} className="mt-14 pt-10 border-t border-neutral-800">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
               How I Solve Your Security Problems
@@ -93,34 +97,34 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             {PROBLEMS_I_SOLVE.map((item, idx) => (
               <div
                 key={item.problem}
-                className="pt-5 border-t border-neutral-800/90 space-y-2.5"
+                className="pt-5 border-t border-neutral-800/90 space-y-2"
               >
                 <div className="flex items-baseline gap-3">
                   <span className="font-mono text-xs font-semibold text-red-500 tabular-nums">
                     0{idx + 1}.
                   </span>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
                     {item.problem}
                   </h3>
                 </div>
                 <p className="text-sm text-neutral-300 leading-relaxed pl-7">
-                  <span className="text-white font-medium">Action: </span>
+                  <span className="text-white font-medium">Fix: </span>
                   {item.solution}
                 </p>
                 <p className="text-sm text-red-400 leading-relaxed pl-7">
-                  <span className="font-semibold">Outcome: </span>
+                  <span className="font-semibold">Result: </span>
                   {item.impact}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Full-Width Tabular KPI Strip */}
-        <div className="mt-12 pt-8 border-t border-neutral-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <Reveal delayMs={120} className="mt-12 pt-8 border-t border-neutral-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {PERSONAL_INFO.stats.map((stat) => (
             <div key={stat.label}>
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
                 {stat.value}
               </div>
               <div className="mt-1 text-xs sm:text-sm text-neutral-400">
@@ -128,7 +132,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

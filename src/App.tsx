@@ -161,7 +161,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-neutral-950 selection:bg-red-600 selection:text-white">
       <div className={isResumeOpen ? 'no-print' : undefined}>
-        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+        <Navbar
+          onOpenResume={() => setIsResumeOpen(true)}
+          onSelectProject={setSelectedProject}
+          onSelectCertificate={handleSelectCertificate}
+        />
 
         <main>
           <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
