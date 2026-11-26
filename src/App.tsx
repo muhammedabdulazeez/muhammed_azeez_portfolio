@@ -32,7 +32,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070707] text-neutral-100 static-grid selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-white text-neutral-950 selection:bg-red-600 selection:text-white">
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
       <main>

@@ -1,141 +1,129 @@
-import { useState } from 'react';
-import { ArrowRight, FileText, ExternalLink, Github, Linkedin, Shield } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import { PERSONAL_INFO, PROBLEMS_I_SOLVE } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
 }
 
 export function HeroSection({ onOpenResume }: HeroSectionProps) {
-  const [showWorkstation, setShowWorkstation] = useState(false);
-
   return (
-    <section id="home" className="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-neutral-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          
-          {/* Left Column: Direct Intro */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <p className="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-3">
-              {PERSONAL_INFO.availability}
-            </p>
+    <section id="top" className="bg-[#09090b] text-white border-b border-neutral-800">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-20">
+        {/* Editorial Kicker & Identity */}
+        <div className="max-w-4xl">
+          <p className="text-sm font-mono font-medium text-red-500 tracking-wide">
+            {PERSONAL_INFO.name} · {PERSONAL_INFO.role}
+          </p>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-[1.12] max-w-2xl">
-              {PERSONAL_INFO.headline}
-            </h1>
+          <h1
+            className="mt-4 font-display font-extrabold tracking-tight text-white leading-[1.06]"
+            style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)', textWrap: 'balance' }}
+          >
+            {PERSONAL_INFO.headline}
+          </h1>
 
-            <p className="text-base sm:text-lg font-medium text-neutral-200 mb-3">
-              {PERSONAL_INFO.name} · <span className="text-neutral-400">{PERSONAL_INFO.role}</span>
-            </p>
+          <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl">
+            {PERSONAL_INFO.bio}
+          </p>
 
-            <p className="text-sm sm:text-base text-neutral-400 mb-7 max-w-xl leading-relaxed">
-              {PERSONAL_INFO.bio}
-            </p>
+          {/* Primary & Secondary Actions */}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center min-h-11 px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              Hire Me / Contact
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center min-h-11 px-6 py-2.5 bg-white text-neutral-950 hover:bg-neutral-200 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              Inspect Case Studies
+            </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              <FileText className="w-4 h-4 text-red-500" />
+              Resume / CV
+            </button>
 
-            {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 mb-7 w-full sm:w-auto">
-              <a
-                href="#contact"
-                className="flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg w-full sm:w-auto"
-              >
-                <span>Hire Me / Contact</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#projects"
-                className="flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-neutral-950 bg-white hover:bg-neutral-200 rounded-lg w-full sm:w-auto"
-              >
-                <span>View Projects</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-neutral-200 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-lg w-full sm:w-auto cursor-pointer"
-              >
-                <FileText className="w-4 h-4 text-red-500" />
-                <span>Resume / CV</span>
-              </button>
-            </div>
-
-            {/* Verified External Links */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-400">
+            <div className="flex items-center gap-5 sm:ml-4 text-sm font-medium text-neutral-400">
               <a
                 href={PERSONAL_INFO.githubProjects}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-neutral-200 hover:text-red-500"
+                className="inline-flex items-center gap-1 hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                <Github className="w-3.5 h-3.5 text-red-500" />
-                <span>GitHub Projects</span>
-                <ExternalLink className="w-3 h-3" />
+                GitHub <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
               </a>
-
-              <span aria-hidden="true" className="text-neutral-700">/</span>
-
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-neutral-200 hover:text-red-500"
+                className="inline-flex items-center gap-1 hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                <Linkedin className="w-3.5 h-3.5 text-red-500" />
-                <span>LinkedIn</span>
-                <ExternalLink className="w-3 h-3" />
+                LinkedIn <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
               </a>
-
-              <span aria-hidden="true" className="text-neutral-700">/</span>
-
               <a
                 href={PERSONAL_INFO.credly}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-neutral-200 hover:text-red-500"
+                className="inline-flex items-center gap-1 hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                <Shield className="w-3.5 h-3.5 text-red-500" />
-                <span>Credly</span>
-                <ExternalLink className="w-3 h-3" />
+                Credly <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
               </a>
-            </div>
-          </div>
-
-          {/* Right Column: Clean Borderless Portrait (Swaps on Cursor Hover / Tap) */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div
-              onMouseEnter={() => setShowWorkstation(true)}
-              onMouseLeave={() => setShowWorkstation(false)}
-              onClick={() => setShowWorkstation((prev) => !prev)}
-              className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer select-none"
-              title="Move cursor over image to switch photo"
-            >
-              <img
-                src={showWorkstation ? PERSONAL_INFO.workstationImage : PERSONAL_INFO.portraitImage}
-                alt={
-                  showWorkstation
-                    ? 'Muhammed Abdulazeez working at his security workstation'
-                    : 'Muhammed Abdulazeez portrait'
-                }
-                className="w-full h-full object-cover object-top"
-                referrerPolicy="no-referrer"
-              />
-              {/* Soft bottom edge fade into page background */}
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070707] to-transparent pointer-events-none" />
             </div>
           </div>
         </div>
 
-        {/* Concise Key Facts Row */}
-        <div className="mt-12 pt-8 border-t border-neutral-900 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {PERSONAL_INFO.stats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="bg-[#101010] border border-neutral-800 rounded-xl p-4 text-left"
-            >
-              <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+        {/* How I Solve Your Team's Security Problems Matrix */}
+        <div className="mt-14 pt-10 border-t border-neutral-800">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+              How I Solve Your Security Problems
+            </h2>
+            <span className="text-sm text-neutral-400">
+              {PERSONAL_INFO.location}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+            {PROBLEMS_I_SOLVE.map((item, idx) => (
+              <div
+                key={item.problem}
+                className="pt-5 border-t border-neutral-800/90 space-y-2.5"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-xs font-semibold text-red-500 tabular-nums">
+                    0{idx + 1}.
+                  </span>
+                  <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                    {item.problem}
+                  </h3>
+                </div>
+                <p className="text-sm text-neutral-300 leading-relaxed pl-7">
+                  <span className="text-white font-medium">Action: </span>
+                  {item.solution}
+                </p>
+                <p className="text-sm text-red-400 leading-relaxed pl-7">
+                  <span className="font-semibold">Outcome: </span>
+                  {item.impact}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Full-Width Tabular KPI Strip */}
+        <div className="mt-12 pt-8 border-t border-neutral-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {PERSONAL_INFO.stats.map((stat) => (
+            <div key={stat.label}>
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
                 {stat.value}
               </div>
-              <div className="text-xs text-neutral-400 mt-1">
+              <div className="mt-1 text-xs sm:text-sm text-neutral-400">
                 {stat.label}
               </div>
             </div>

@@ -1,14 +1,14 @@
 export interface Project {
   id: string;
   title: string;
-  category: 'cloud' | 'pentest' | 'iam';
+  category: 'cloud' | 'iam' | 'infrastructure';
   categoryLabel: string;
   problem: string;
   whatIDid: string;
   result: string;
   toolsUsed: string[];
   githubUrl: string;
-  thumbnail: string;
+  thumbnail?: string;
   images: string[];
   date: string;
 }
@@ -17,7 +17,7 @@ export interface Certificate {
   id: string;
   title: string;
   issuer: string;
-  issuerCategory: 'cloud' | 'offensive' | 'grc' | 'badge';
+  issuerCategory: 'cloud' | 'offensive' | 'grc';
   date: string;
   image: string;
   credentialId?: string;
@@ -32,18 +32,22 @@ export interface SkillGroup {
   tools: string[];
 }
 
+export interface ProblemSolution {
+  problem: string;
+  solution: string;
+  impact: string;
+}
+
 export const PERSONAL_INFO = {
   name: 'Muhammed Abdulazeez',
   fullName: 'Muhammed Oluwatimileyin Abdulazeez',
-  role: 'Cloud Security Analyst & Ethical Hacker',
-  headline: 'Securing cloud perimeters, IAM identities, and web applications.',
-  bio: 'Hands-on practitioner in AWS & GCP IAM least privilege, Keycloak Zero-Trust OIDC/MFA, VPC firewalls, and web application testing with Burp Suite. Open to Security Analyst, Junior Engineer, Penetration Tester, and Intern roles.',
+  role: 'Cloud Security Analyst · IAM & Ethical Hacking Specialist',
+  headline: 'Eliminating cloud misconfigurations, over-privileged access, and authentication gaps before attackers exploit them.',
+  bio: 'I help engineering and security teams lock down AWS and Google Cloud environments by replacing broad permissions with least-privilege IAM roles, isolating networks behind strict VPC firewalls, securing storage buckets and SQL instances, and enforcing Zero-Trust MFA/OIDC authentication. Certified across Cisco Ethical Hacker, Cisco Cyber Threat Management, AWS Educate Security, Google Cloud Cybersecurity, and Aptech Ethical Hacking (Credit), I am ready to contribute immediately in Full-Time, Junior Security, Penetration Testing, or Internship roles.',
   email: 'muhammedabdulazeez770@gmail.com',
   obfuscatedEmail: 'muhammed [at] medxploit.sec',
   location: 'Lagos, Nigeria · Open to Remote & Relocation',
-  availability: 'Available for Full-Time, Junior Roles & Internships',
-  portraitImage: '/assets/aistudio/Modern_Glass_Building_Portrait_e24bf81d.png',
-  workstationImage: '/assets/aistudio/WhatsApp_Image_2026-11-10_at_12.27.23_464e322f.jpeg',
+  availability: 'Open for Work · Full-Time, Junior Roles & Internships',
   githubProfile: 'https://github.com/muhammedabdulazeez',
   githubProjects: 'https://github.com/muhammedabdulazeez/projects',
   linkedin: 'https://www.linkedin.com/in/timi-azeez36/',
@@ -52,24 +56,47 @@ export const PERSONAL_INFO = {
   tryhackme: 'https://tryhackme.com/p/Muhammedazeez770',
   credly: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
   stats: [
-    { label: 'Verified Certificates', value: '11' },
-    { label: 'PortSwigger Labs (Auth + SSRF)', value: '78' },
-    { label: 'Documented Case Studies', value: '6' },
-    { label: 'Work Status', value: 'Open' },
+    { label: 'GitHub Security Projects', value: '7' },
+    { label: 'Verified Credentials', value: '7' },
+    { label: 'Cloud Platforms', value: 'AWS & GCP' },
+    { label: 'Work Availability', value: 'Immediate' },
   ]
 };
+
+export const PROBLEMS_I_SOLVE: ProblemSolution[] = [
+  {
+    problem: 'Over-privileged cloud users and wildcard IAM policies',
+    solution: 'Design custom least-privilege AWS & GCP IAM roles, group policies, and audit bindings via Policy Analyzer.',
+    impact: 'Prevents lateral movement and unauthorized privilege escalation.'
+  },
+  {
+    problem: 'Exposed compute instances, databases, and open ports',
+    solution: 'Segment VPC subnets, restrict ingress via target-tagged firewall rules, and inspect ALLOWED/DROPPED traffic logs.',
+    impact: 'Blocks unauthorized network probes and shrinks external attack surface.'
+  },
+  {
+    problem: 'Weak application logins vulnerable to credential stuffing',
+    solution: 'Deploy centralized Keycloak OIDC authentication with mandatory TOTP MFA and strict route-level RBAC.',
+    impact: 'Separates identity security from app logic and enforces strict access control.'
+  },
+  {
+    problem: 'Unverified web endpoints, storage buckets, and container apps',
+    solution: 'Configure Cloud Storage/SQL access controls, run containerized services safely on Cloud Run, and test apps.',
+    impact: 'Eliminates common cloud data exposure and deployment flaws early.'
+  }
+];
 
 export const PROJECTS: Project[] = [
   {
     id: 'authshield-360',
     title: 'AuthShield 360 — Zero-Trust IAM & OIDC Portal',
     category: 'iam',
-    categoryLabel: 'Identity & Access Management',
-    problem: 'Apps using local password checks without MFA or strict role gates are vulnerable to credential stuffing and unauthorized route access.',
-    whatIDid: 'Deployed Keycloak 24 inside Docker with a Flask Relying Party, enforcing OIDC authorization code flow, mandatory TOTP QR enrollment, and RBAC route checks.',
-    result: 'Verified role separation in testing: authorized roles received 200 OK on permitted pages while unauthorized student access to /grades returned 403 Forbidden.',
+    categoryLabel: 'Zero-Trust IAM',
+    problem: 'Applications relying on basic local password checks without MFA or role gates expose sensitive endpoints to credential stuffing and unauthorized privilege access.',
+    whatIDid: 'Deployed Keycloak 24 inside Docker paired with a Flask Relying Party application, configuring OIDC authorization code flow, mandatory TOTP QR code enrollment, and strict RBAC route decorators.',
+    result: 'Verified role isolation in testing: authorized accounts received 200 OK on permitted pages while unauthorized student access to /grades returned 403 Forbidden.',
     toolsUsed: ['Keycloak 24', 'OAuth 2.0 / OIDC', 'Docker', 'Flask', 'TOTP MFA', 'RBAC'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
+    githubUrl: 'https://github.com/muhammedabdulazeez/projects/tree/main/authshield-360',
     thumbnail: '/assets/aistudio/proj-authshield_94134474.jpg',
     images: [
       '/assets/aistudio/proj-authshield_94134474.jpg',
@@ -79,14 +106,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'gcp-iam-least-privilege',
-    title: 'Google Cloud IAM Least-Privilege & Policy Audit',
-    category: 'cloud',
+    title: 'Google Cloud IAM Least-Privilege Role & Policy Audit',
+    category: 'iam',
     categoryLabel: 'Cloud IAM',
-    problem: 'Broad predefined roles like Editor or Viewer give auditors more permissions than required for compliance reviews.',
-    whatIDid: 'Built a scoped custom role ("Audit Team Reviewer"), bound it to auditor identities, and audited effective access through GCP Policy Analyzer queries.',
-    result: 'Confirmed exact read/audit permissions via Policy Analyzer with zero excess write privileges granted.',
-    toolsUsed: ['Google Cloud IAM', 'GCP Policy Analyzer', 'Cloud Audit Logs'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
+    problem: 'Broad predefined roles such as Editor or Viewer grant compliance reviewers excess write or cross-resource permissions that violate least privilege.',
+    whatIDid: 'Engineered a scoped custom IAM role ("Audit Team Reviewer"), bound it strictly to auditor principals, and ran Policy Analyzer queries to inspect effective access across project resources.',
+    result: 'Verified via Policy Analyzer that auditor accounts held exact read-only review access with zero unnecessary permissions.',
+    toolsUsed: ['Google Cloud IAM', 'GCP Policy Analyzer', 'Cloud Audit Logs', 'Custom Roles'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/projects/tree/main/iam-least-privilege-project',
     thumbnail: '/assets/aistudio/proj-iam_deac8c6c.jpg',
     images: [
       '/assets/aistudio/proj-iam_deac8c6c.jpg',
@@ -95,15 +122,15 @@ export const PROJECTS: Project[] = [
     date: '2026'
   },
   {
-    id: 'gcp-vpc-firewall',
-    title: 'GCP VPC Perimeter Firewall & Traffic Logging',
+    id: 'gcp-vpc-firewall-rules',
+    title: 'GCP VPC Firewall Rules & Network Traffic Security',
     category: 'cloud',
     categoryLabel: 'Network Security',
-    problem: 'Unrestricted ingress rules expose compute instances to automated port scans and brute-force login attempts.',
-    whatIDid: 'Configured custom VPC ingress rules ("allow-http-ssh") scoped by target network tags and queried ALLOWED vs DROPPED packet logs in Cloud Logging.',
-    result: 'Isolated compute workloads by tag and verified dropped probe telemetry in Cloud Logging Explorer.',
-    toolsUsed: ['Google Cloud VPC', 'Firewall Policies', 'Cloud Logging'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
+    problem: 'Default or overly permissive VPC firewall rules leave compute instances exposed to external port scanning, SSH brute-force probes, and unmonitored traffic.',
+    whatIDid: 'Implemented custom stateful VPC ingress rules scoped strictly by network target tags and enabled firewall logging to query ALLOWED vs DROPPED packet dispositions in Cloud Logging.',
+    result: 'Blocked unauthorized traffic on non-permitted ports while isolating tagged workloads and verifying packet drops in Cloud Logging.',
+    toolsUsed: ['Google Cloud VPC', 'Firewall Policies', 'Target Tags', 'Cloud Logging'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/GCP-VPC-Firewall-Rules-Network-Security',
     thumbnail: '/assets/aistudio/proj-firewall_32bdbd78.jpg',
     images: [
       '/assets/aistudio/proj-firewall_32bdbd78.jpg',
@@ -112,72 +139,103 @@ export const PROJECTS: Project[] = [
     date: '2026'
   },
   {
-    id: 'gcp-scc-posture',
-    title: 'Cloud Security Posture Management (Google SCC)',
+    id: 'aws-iam-users-groups',
+    title: 'AWS IAM Users, Groups & Granular Permissions',
+    category: 'iam',
+    categoryLabel: 'AWS IAM',
+    problem: 'Assigning inline permissions directly to individual AWS IAM users creates permission sprawl, inconsistent access reviews, and accidental over-privileging.',
+    whatIDid: 'Structured IAM users into role-aligned IAM groups, attached scoped managed permission policies, enforced least-privilege boundaries, and validated access behavior across test accounts.',
+    result: 'Eliminated direct user-level policy sprawl by standardizing group-based access management aligned with AWS security best practices.',
+    toolsUsed: ['AWS IAM', 'IAM Groups', 'Managed Policies', 'Least Privilege'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/AWS-IAM-Users-Groups-Permissions',
+    images: [],
+    date: '2026'
+  },
+  {
+    id: 'gcp-vpc-networking',
+    title: 'Google Cloud Virtual Private Cloud (VPC) Architecture',
     category: 'cloud',
-    categoryLabel: 'Cloud CSPM',
-    problem: 'Misconfigurations like open SSH/RDP ports on public instances introduce direct external attack exposure.',
-    whatIDid: 'Reviewed Security Health Analytics findings in Google Security Command Center, triaged high-severity open ports, and checked CIS benchmark gaps.',
-    result: 'Identified exposed SSH/RDP findings and documented exact remediation steps aligned with CIS controls.',
-    toolsUsed: ['Google SCC', 'Security Health Analytics', 'CIS Benchmarks'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
-    thumbnail: '/assets/aistudio/proj-scc_f28c0478.jpg',
-    images: [
-      '/assets/aistudio/proj-scc_f28c0478.jpg',
-      '/assets/aistudio/proj-scc-rules_b572ec61.jpg'
-    ],
+    categoryLabel: 'Cloud Networking',
+    problem: 'Flat cloud networks allow workloads across tiers to communicate unrestrictedly, increasing lateral movement risk if one instance is compromised.',
+    whatIDid: 'Provisioned custom VPC networks with regional subnet segmentation, internal IP routing controls, and verified cross-subnet connectivity and isolation.',
+    result: 'Established clean network segmentation separating workloads by subnet CIDR boundaries and routing rules.',
+    toolsUsed: ['Google Cloud VPC', 'Custom Subnets', 'Routing Tables', 'gcloud CLI'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/Google-Cloud-Virtual-Private-Cloud-VPC-',
+    images: [],
     date: '2026'
   },
   {
-    id: 'web-hack-diaries-auth',
-    title: 'PortSwigger Web Security — Authentication & SSRF Labs',
-    category: 'pentest',
-    categoryLabel: 'Web AppSec',
-    problem: 'Flawed password reset, 2FA, cache parsing, and backend URL fetch logic allow account takeover and internal SSRF access.',
-    whatIDid: 'Completed all 55 Authentication labs and all 23 SSRF labs using Burp Suite Pro (Repeater, Intruder, Collaborator), documenting fixes for each class.',
-    result: '100% completion across 78 labs (55 Auth + 23 SSRF) plus Web Cache Deception & WebSocket security notes.',
-    toolsUsed: ['Burp Suite Pro', 'PortSwigger Academy', 'Repeater', 'Collaborator'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
-    thumbnail: '/assets/aistudio/proj-webhack-auth_958aec1a.jpg',
-    images: [
-      '/assets/aistudio/proj-webhack-auth_958aec1a.jpg',
-      '/assets/aistudio/proj-webhack-ssrf_a8c5f1ee.jpg',
-      '/assets/aistudio/proj-webhack-cache_6a6defe1.jpg',
-      '/assets/aistudio/proj-webhack-ws_1bdab829.jpg',
-      '/assets/aistudio/proj-pentest-burp_bca3022f.jpg'
-    ],
+    id: 'gcp-cloud-storage-sql',
+    title: 'Getting Started with Cloud Storage & Cloud SQL Security',
+    category: 'infrastructure',
+    categoryLabel: 'Data & Storage Security',
+    problem: 'Misconfigured object storage buckets and unmanaged database instances are leading causes of accidental public data leaks in cloud environments.',
+    whatIDid: 'Provisioned Cloud Storage buckets and Cloud SQL relational instances, configured access controls, connected application workloads safely, and verified data persistence boundaries.',
+    result: 'Delivered isolated storage and managed database configurations with controlled access rules separating public and backend tiers.',
+    toolsUsed: ['Google Cloud Storage', 'Cloud SQL', 'IAM Access Control', 'gcloud CLI'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/Getting-Started-with-Cloud-Storage-and-Cloud-SQL',
+    images: [],
     date: '2026'
   },
   {
-    id: 'gcp-web-security-scanner',
-    title: 'Automated Web Vulnerability Scan & XSS Triage',
-    category: 'pentest',
-    categoryLabel: 'Vulnerability Assessment',
-    problem: 'Unescaped input parameters on web servers expose users to Cross-Site Scripting (XSS) session hijacking.',
-    whatIDid: 'Deployed test VMs on Google Compute Engine, configured gcloud firewall access, and ran automated Web Security Scanner crawls.',
-    result: 'Confirmed 3 active unescaped XSS vectors in 2m 16s and documented output encoding and CSP fixes.',
-    toolsUsed: ['GCP Web Security Scanner', 'Compute Engine', 'gcloud CLI', 'CSP'],
-    githubUrl: 'https://github.com/muhammedabdulazeez/projects',
-    thumbnail: '/assets/aistudio/proj-xss_6756102f.jpg',
-    images: [
-      '/assets/aistudio/proj-xss_6756102f.jpg',
-      '/assets/aistudio/proj-xss-alert_3dccce23.jpg'
-    ],
+    id: 'gcp-hello-cloud-run',
+    title: 'Containerized Deployment & Access Control on Cloud Run',
+    category: 'infrastructure',
+    categoryLabel: 'Container & Serverless',
+    problem: 'Managing raw VM servers for web services increases OS patching overhead and widens host-level attack surfaces.',
+    whatIDid: 'Built and containerized a web service via Cloud Build and deployed it to serverless Google Cloud Run with scoped IAM invocation controls and automated scaling.',
+    result: 'Eliminated host OS maintenance while running an isolated, HTTPS-enforced containerized endpoint.',
+    toolsUsed: ['Google Cloud Run', 'Cloud Build', 'Docker Containers', 'IAM Invoker'],
+    githubUrl: 'https://github.com/muhammedabdulazeez/Hello-Cloud-Run-',
+    images: [],
     date: '2026'
   }
 ];
 
 export const CERTIFICATES: Certificate[] = [
   {
+    id: 'cert-aws-educate-security',
+    title: 'AWS Educate Getting Started with Security',
+    issuer: 'Amazon Web Services (Credly)',
+    issuerCategory: 'cloud',
+    date: 'Nov 26, 2026',
+    image: '/assets/aistudio/image_88759524.png',
+    credentialId: 'Credly Verified Training Badge',
+    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
+    summary: 'Demonstrated ability to apply AWS Identity and Access Management (AWS IAM) and foundational AWS cloud security services.'
+  },
+  {
+    id: 'cert-cisco-ethical-hacker',
+    title: 'Ethical Hacker',
+    issuer: 'Cisco Networking Academy (Credly)',
+    issuerCategory: 'offensive',
+    date: 'Nov 24, 2026',
+    image: '/assets/aistudio/image_3a645b12.png',
+    credentialId: 'Credly Verified · Intermediate',
+    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
+    summary: 'Scoping, executing, and reporting vulnerability assessments, exploiting network and application flaws, and pentesting methodology.'
+  },
+  {
+    id: 'cert-cisco-cyber-threat-mgmt',
+    title: 'Cyber Threat Management',
+    issuer: 'Cisco Networking Academy (Credly)',
+    issuerCategory: 'grc',
+    date: 'Nov 23, 2026',
+    image: '/assets/aistudio/image_0cd2fea5.png',
+    credentialId: 'Credly Verified · Intermediate',
+    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
+    summary: 'CVSS scoring, Cyber Kill Chain, risk management, governance, security assessments, disaster recovery, and incident response.'
+  },
+  {
     id: 'cert-google-cloud-cyber',
     title: 'Google Cloud Cybersecurity Certificate',
     issuer: 'Google Cloud (Credly)',
     issuerCategory: 'cloud',
-    date: 'Oct 2026',
+    date: 'Oct 14, 2026',
     image: '/assets/aistudio/cert-gcp_e7af34da.jpg',
     credentialId: 'Credly ID: 23437b0f-7fad-4048-94d1-32d051f90094',
     verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'Cloud security risk management, detection, telemetry, and incident response.'
+    summary: 'Cloud security risk management, threat detection, SQL telemetry analysis, and incident response across Google Cloud.'
   },
   {
     id: 'cert-aptech-ethical-hacking',
@@ -188,47 +246,17 @@ export const CERTIFICATES: Certificate[] = [
     image: '/assets/aistudio/cert-aptech_5395fef5.jpg',
     credentialId: 'Sr No: 022379',
     verifyUrl: 'https://www.aptech-education.com/verify-student',
-    summary: 'Footprinting, network scanning, system hacking, and penetration testing (Credit Grade).'
+    summary: 'Credit-grade training covering footprinting, network sniffing, vulnerability scanning, and penetration testing.'
   },
   {
     id: 'cert-aws-cloud-practitioner',
     title: 'AWS Cloud Practitioner Essentials',
-    issuer: 'Amazon Web Services',
+    issuer: 'Amazon Web Services (AWS)',
     issuerCategory: 'cloud',
-    date: 'Oct 2026',
+    date: 'Oct 11, 2026',
     image: '/assets/aistudio/cert-aws-ccp_9b68e363.jpg',
     verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'AWS core cloud services, global infrastructure, and foundational security.'
-  },
-  {
-    id: 'cert-aws-iam',
-    title: 'Introduction to AWS IAM',
-    issuer: 'Amazon Web Services',
-    issuerCategory: 'cloud',
-    date: 'Oct 2026',
-    image: '/assets/aistudio/cert-aws-iam_28bbc9d2.jpg',
-    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'Least-privilege IAM policies, users, groups, roles, and permission boundaries.'
-  },
-  {
-    id: 'cert-aws-shared-responsibility',
-    title: 'AWS Shared Responsibility Model',
-    issuer: 'Amazon Web Services',
-    issuerCategory: 'cloud',
-    date: 'Oct 2026',
-    image: '/assets/aistudio/cert-aws-shared_9990f017.jpg',
-    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'Security of the cloud vs. security in the cloud and customer compliance boundaries.'
-  },
-  {
-    id: 'cert-aws-iam-troubleshooting',
-    title: 'AWS IAM - Troubleshooting',
-    issuer: 'Amazon Web Services',
-    issuerCategory: 'cloud',
-    date: 'Oct 2026',
-    image: '/assets/aistudio/cert-aws-trouble_d4c38b5c.jpg',
-    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'Diagnosing explicit denies, policy conflicts, and IAM evaluation errors.'
+    summary: 'Core AWS cloud infrastructure, shared responsibility security model, and architectural best practices.'
   },
   {
     id: 'cert-grc-elevify',
@@ -239,87 +267,45 @@ export const CERTIFICATES: Certificate[] = [
     image: '/assets/aistudio/cert-grc_a50a8f53.jpg',
     verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
     summary: 'Governance, Risk, Compliance, and Nigeria Data Protection (NDPR 2019) privacy controls.'
-  },
-  {
-    id: 'cert-alison-vapt',
-    title: 'Vulnerability Assessment & Penetration Testing',
-    issuer: 'Alison (CPD Certified)',
-    issuerCategory: 'offensive',
-    date: 'Apr 2024',
-    image: '/assets/aistudio/cert-alison_cd77f272.jpg',
-    verifyUrl: 'https://alison.com/certification/check/CPD-VAPT',
-    summary: 'Vulnerability scanning workflows, threat modeling, and assessment reporting.'
-  },
-  {
-    id: 'cert-thm-ctf',
-    title: 'Love at First Breach — CTF',
-    issuer: 'TryHackMe',
-    issuerCategory: 'offensive',
-    date: 'Feb 2026',
-    image: '/assets/aistudio/cert-thm-ctf_706ad167.jpg',
-    credentialId: 'Handle: MUHAMMEDAZEEZ770',
-    verifyUrl: 'https://tryhackme.com/p/Muhammedazeez770',
-    summary: 'Hands-on offensive CTF web exploitation and reverse engineering challenges.'
-  },
-  {
-    id: 'cert-thm-hacker-holidays',
-    title: 'Hacker Holidays — Participation',
-    issuer: 'TryHackMe',
-    issuerCategory: 'offensive',
-    date: 'Aug 2026',
-    image: '/assets/aistudio/cert-thm-hacker_a8a31ec5.jpg',
-    credentialId: 'THM-RDQNE3PC3T',
-    verifyUrl: 'https://tryhackme.com/p/Muhammedazeez770',
-    summary: 'Practical security lab machine exploitation and privilege escalation challenges.'
-  },
-  {
-    id: 'cert-credly-wallet',
-    title: 'Credly Badges (APIsec & Cisco)',
-    issuer: 'Credly',
-    issuerCategory: 'badge',
-    date: '2025 - 2026',
-    image: '/assets/aistudio/cert-credly_560761c2.jpg',
-    verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
-    summary: 'Includes API Security Fundamentals \'25 (APIsec Univ), Cisco Cybersecurity, and Cisco Networking Basics.'
   }
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'cloud',
-    title: 'Cloud Security & IAM',
-    howIUseIt: 'Build least-privilege IAM roles, verify access bindings with Policy Analyzer, lock down VPC ingress rules, and triage open ports in Google SCC.',
-    tools: ['AWS IAM', 'Google Cloud IAM', 'GCP VPC Firewalls', 'Google SCC', 'Policy Analyzer', 'Cloud Logging']
-  },
-  {
-    id: 'appsec',
-    title: 'Offensive Security & AppSec',
-    howIUseIt: 'Intercept requests with Burp Suite Pro, test authentication and SSRF logic flaws, run automated XSS scans, and document concrete fixes.',
-    tools: ['Burp Suite Pro', 'Repeater & Intruder', 'Burp Collaborator', 'GCP Web Security Scanner', 'Nmap', 'Kali Linux']
-  },
-  {
     id: 'iam',
-    title: 'Zero-Trust Identity',
-    howIUseIt: 'Containerize Keycloak 24 in Docker, enforce OAuth 2.0 / OIDC authorization flows, mandate TOTP QR enrollment, and apply route-level RBAC.',
-    tools: ['Keycloak 24', 'OAuth 2.0 / OIDC', 'TOTP MFA', 'Docker', 'Flask RBAC', 'JWT']
+    title: 'Identity & Access Management (AWS & GCP)',
+    howIUseIt: 'Replace wildcard policies with custom least-privilege roles, structure AWS IAM users into scoped groups, verify access via Policy Analyzer, and enforce Keycloak OIDC + TOTP MFA.',
+    tools: ['AWS IAM', 'Google Cloud IAM', 'GCP Policy Analyzer', 'Keycloak 24', 'OAuth 2.0 / OIDC', 'TOTP MFA']
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud Infrastructure & Network Defense',
+    howIUseIt: 'Design custom VPC subnets, restrict ingress traffic using target-tagged firewall rules, inspect Cloud Logging drops, and deploy secure containerized services on Cloud Run.',
+    tools: ['GCP VPC', 'Firewall Rules', 'Cloud Logging', 'Cloud Run', 'Cloud Storage', 'Cloud SQL']
+  },
+  {
+    id: 'offensive',
+    title: 'Vulnerability Assessment & Ethical Hacking',
+    howIUseIt: 'Scope targets, run Burp Suite Pro manual request inspection and vulnerability scans, evaluate exploitability with CVSS, and write clear remediation guidance.',
+    tools: ['Burp Suite Pro', 'Nmap', 'Kali Linux', 'CVSS Scoring', 'Vulnerability Scanning', 'Reporting']
   },
   {
     id: 'grc',
-    title: 'GRC & Compliance',
-    howIUseIt: 'Audit cloud infrastructure against CIS benchmarks and align system controls with NDPC / NDPR 2019 privacy requirements.',
-    tools: ['NDPC / NDPR 2019', 'CIS Benchmarks', 'Risk Triage', 'Audit Logging', 'Linux Hardening']
+    title: 'Threat Management, Governance & Compliance',
+    howIUseIt: 'Apply the Cyber Kill Chain and risk management frameworks to prioritize findings, align systems with CIS benchmarks, and support NDPC / NDPR data privacy controls.',
+    tools: ['Cyber Kill Chain', 'Risk Assessment', 'Incident Response', 'CIS Benchmarks', 'NDPC / NDPR 2019']
   }
 ];
 
 export const TEACHING_TOPICS = [
-  'Cloud IAM Least Privilege & Policy Analysis (AWS / GCP)',
-  'Web Application Penetration Testing with Burp Suite',
-  'Zero-Trust Identity & TOTP MFA with Keycloak',
-  'Linux Security Fundamentals & Perimeter Defense'
+  'AWS & GCP IAM Least-Privilege Policy Design',
+  'Keycloak Zero-Trust OIDC & Multi-Factor Authentication',
+  'VPC Firewall Hardening & Network Traffic Inspection',
+  'Vulnerability Assessment & Ethical Hacking Fundamentals'
 ];
 
 export const CV_DATA = {
-  summary: 'Cloud Security Analyst and Ethical Hacker focused on AWS/GCP IAM least privilege, Zero-Trust identity (Keycloak OIDC/MFA), VPC perimeter security, and web application testing. Completed 78 PortSwigger labs (55 Auth, 23 SSRF), Aptech Smart Professional Ethical Hacking (Credit Grade), Google Cloud Cybersecurity, and AWS IAM training.',
+  summary: 'Cloud Security Analyst and Ethical Hacker focused on fixing cloud misconfigurations, enforcing least-privilege IAM across AWS and GCP, hardening VPC network boundaries, and deploying Zero-Trust authentication (Keycloak OIDC/MFA). Certified via Cisco (Ethical Hacker & Cyber Threat Management), AWS Educate Security, Google Cloud Cybersecurity, and Aptech Ethical Hacking (Credit).',
   education: [
     {
       degree: 'Smart Professional - Ethical Hacking (Credit Grade)',
@@ -333,9 +319,11 @@ export const CV_DATA = {
     }
   ],
   coreCompetencies: [
-    'Cloud Security (AWS IAM, GCP IAM, VPC, SCC)',
-    'Identity & Access Management (Keycloak, OIDC, RBAC, TOTP)',
-    'Web AppSec & Pentesting (Burp Suite Pro, SSRF, XSS, Auth)',
-    'GRC & Benchmarks (NDPR 2019, CIS Controls)'
+    'AWS & GCP IAM Least Privilege & Policy Auditing',
+    'VPC Network Segmentation, Firewall Rules & Logging',
+    'Keycloak Zero-Trust OIDC, RBAC & TOTP MFA',
+    'Cloud Storage, Cloud SQL & Serverless Cloud Run',
+    'Ethical Hacking, Vulnerability Scanning & CVSS Triage',
+    'Cyber Threat Management, Incident Response & NDPC GRC'
   ]
 };

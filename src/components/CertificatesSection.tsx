@@ -1,139 +1,148 @@
 import { useState } from 'react';
+import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { CERTIFICATES, Certificate, PERSONAL_INFO } from '../data/portfolioData';
-import { ExternalLink, Eye, Award } from 'lucide-react';
 
 interface CertificatesSectionProps {
   onSelectCertificate: (cert: Certificate) => void;
 }
 
+const CERT_CATEGORIES: { key: 'all' | Certificate['issuerCategory']; label: string }[] = [
+  { key: 'all', label: 'All Credentials (7)' },
+  { key: 'cloud', label: 'AWS & Google Cloud' },
+  { key: 'offensive', label: 'Ethical Hacking' },
+  { key: 'grc', label: 'Threat & GRC' },
+];
+
 export function CertificatesSection({ onSelectCertificate }: CertificatesSectionProps) {
-  const [filter, setFilter] = useState<'all' | 'cloud' | 'offensive' | 'grc'>('all');
+  const [filter, setFilter] = useState<'all' | Certificate['issuerCategory']>('all');
 
-  const filteredCerts = CERTIFICATES.filter((cert) => {
-    if (filter === 'all') return true;
-    return cert.issuerCategory === filter;
-  });
-
-  const filterTabs = [
-    { id: 'all', label: 'All Credentials' },
-    { id: 'cloud', label: 'Cloud Security' },
-    { id: 'offensive', label: 'Ethical Hacking & CTF' },
-    { id: 'grc', label: 'GRC & Compliance' },
-  ];
+  const filteredCertificates =
+    filter === 'all'
+      ? CERTIFICATES
+      : CERTIFICATES.filter((c) => c.issuerCategory === filter);
 
   return (
-    <section id="certificates" className="py-16 sm:py-20 border-b border-neutral-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-2">
-              Verified Credentials
+    <section
+      id="credentials"
+      className="bg-neutral-100 text-neutral-950 border-y border-neutral-200 py-16 lg:py-24"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header & Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-neutral-300">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold text-red-600 tracking-wide">
+              Verified Certifications & Badges
             </p>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Certifications & Badges
+            <h2
+              className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950"
+              style={{ textWrap: 'balance' }}
+            >
+              Clickable Issuer & Credly Credentials
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
-              Official certificates from Google Cloud, AWS, Aptech, Elevify, and TryHackMe.
+            <p className="mt-3 text-base text-neutral-600">
+              Every credential links directly to{' '}
+              <a
+                href={PERSONAL_INFO.credly}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-neutral-950 underline decoration-red-600 underline-offset-4 hover:text-red-600"
+              >
+                Credly
+              </a>{' '}
+              or the issuing organization for independent employer verification.
             </p>
           </div>
 
-          <a
-            href={PERSONAL_INFO.credly}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold text-neutral-950 bg-white hover:bg-neutral-200 rounded-lg self-start md:self-auto shrink-0"
+          <div
+            role="tablist"
+            aria-label="Filter certifications"
+            className="flex flex-wrap items-center gap-1.5 p-1 bg-white rounded-lg border border-neutral-200 self-start lg:self-auto"
           >
-            <Award className="w-4 h-4 text-red-600" />
-            <span>Credly Transcript</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+            {CERT_CATEGORIES.map((cat) => {
+              const active = filter === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(cat.key)}
+                  className={`min-h-10 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-red-600 text-white'
+                      : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Filter Controls */}
-        <div className="flex flex-wrap items-center gap-2 mb-8">
-          {filterTabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id as typeof filter)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer ${
-                filter === tab.id
-                  ? 'bg-red-600 text-white font-semibold'
-                  : 'bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Certificates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCerts.map((cert) => (
-            <div
+        {/* Clean Framed Credential Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredCertificates.map((cert) => (
+            <article
               key={cert.id}
-              className="surface-card rounded-xl overflow-hidden flex flex-col justify-between"
+              className="bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <button
                   type="button"
                   onClick={() => onSelectCertificate(cert)}
-                  className="block w-full aspect-[16/10] bg-black border-b border-neutral-800 overflow-hidden p-2 cursor-pointer"
-                  title="Inspect high-resolution certificate"
+                  className="group relative block w-full bg-neutral-50 border-b border-neutral-200 focus-visible:outline-2 focus-visible:outline-red-600"
                 >
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="w-full h-full object-contain"
-                    referrerPolicy="no-referrer"
-                  />
+                  <div className="aspect-[16/10] w-full overflow-hidden flex items-center justify-center bg-white p-2">
+                    <img
+                      src={cert.image}
+                      alt={`${cert.title} issued by ${cert.issuer}`}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-950/85 text-white text-xs font-medium opacity-90 group-hover:bg-red-600 transition-colors">
+                    <Maximize2 className="w-3 h-3" /> Preview
+                  </span>
                 </button>
 
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-1.5">
-                    <span className="text-red-500 font-semibold">{cert.issuer}</span>
-                    <span>{cert.date}</span>
-                  </div>
-
-                  <h3 className="font-display text-base font-bold text-white mb-2 leading-snug">
+                <div className="p-5 space-y-2.5">
+                  <p className="font-mono text-xs font-medium text-red-600">
+                    {cert.issuer} · {cert.date}
+                  </p>
+                  <h3 className="font-display text-lg font-bold text-neutral-950 leading-snug">
                     {cert.title}
                   </h3>
-
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {cert.summary}
+                  </p>
                   {cert.credentialId && (
-                    <p className="text-[11px] font-mono text-neutral-500 mb-2 truncate">
+                    <p className="font-mono text-xs text-neutral-500 pt-1">
                       {cert.credentialId}
                     </p>
                   )}
-
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    {cert.summary}
-                  </p>
                 </div>
               </div>
 
-              <div className="px-5 py-3.5 border-t border-neutral-800 bg-[#0b0b0b] flex items-center justify-between text-xs font-mono">
-                <button
-                  type="button"
-                  onClick={() => onSelectCertificate(cert)}
-                  className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-white cursor-pointer"
-                >
-                  <Eye className="w-3.5 h-3.5 text-red-500" />
-                  <span>Inspect</span>
-                </button>
-
+              <div className="px-5 py-4 border-t border-neutral-100 flex items-center justify-between gap-3">
                 <a
                   href={cert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-white hover:text-red-500 font-semibold"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950 hover:text-red-600 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Verify Online</span>
-                  <ExternalLink className="w-3 h-3 text-red-500" />
+                  Verify Credential
+                  <ArrowUpRight className="w-4 h-4 text-red-600" />
                 </a>
+                <button
+                  type="button"
+                  onClick={() => onSelectCertificate(cert)}
+                  className="text-xs font-medium text-neutral-500 hover:text-neutral-950 transition-colors whitespace-nowrap shrink-0"
+                >
+                  Full Size
+                </button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

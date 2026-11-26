@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { X, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { Project } from '../data/portfolioData';
-import { X, ZoomIn, ChevronLeft, ChevronRight, Github, ExternalLink } from 'lucide-react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -8,189 +8,152 @@ interface ProjectModalProps {
   onOpenImageLightbox: (imageSrc: string, altText: string) => void;
 }
 
-export function ProjectModal({ project, onClose, onOpenImageLightbox }: ProjectModalProps) {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-
+export function ProjectModal({
+  project,
+  onClose,
+  onOpenImageLightbox,
+}: ProjectModalProps) {
   useEffect(() => {
-    setSelectedImageIndex(0);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (project) {
-      document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
     }
     return () => {
-      document.body.style.overflow = 'auto';
       window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
     };
   }, [project, onClose]);
 
   if (!project) return null;
 
-  const currentImage = project.images[selectedImageIndex] || project.thumbnail;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
       <div
-        onClick={onClose}
-        className="fixed inset-0 bg-black/85 backdrop-blur-sm"
-      />
-
-      <div className="relative w-full max-w-4xl bg-[#0e0e0e] border border-neutral-800 rounded-xl shadow-2xl overflow-hidden z-10 my-auto max-h-[92vh] flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-neutral-800 bg-[#070707]">
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-neutral-950 rounded-xl border border-neutral-200 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal Header */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-5 bg-white border-b border-neutral-200">
           <div>
-            <p className="text-xs font-mono text-red-500 font-semibold mb-1">
+            <p className="font-mono text-xs font-semibold text-red-600">
               {project.categoryLabel} · {project.date}
             </p>
-            <h2 className="font-display text-lg sm:text-xl font-bold text-white leading-tight">
+            <h2
+              id="project-modal-title"
+              className="mt-1 font-display text-xl sm:text-2xl font-bold text-neutral-950"
+            >
               {project.title}
             </h2>
           </div>
+
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-neutral-400 hover:text-white bg-neutral-900 hover:bg-neutral-800 rounded-lg border border-neutral-800 ml-4 shrink-0 cursor-pointer"
-            aria-label="Close modal"
+            aria-label="Close case study dialog"
+            className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-md border border-neutral-200 text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="overflow-y-auto p-4 sm:p-6 space-y-6">
-          {/* Screenshot Viewer */}
-          <div className="space-y-3">
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-black border border-neutral-800">
-              <img
-                src={currentImage}
-                alt={`${project.title} screenshot ${selectedImageIndex + 1}`}
-                className="w-full h-full object-contain bg-black"
-                referrerPolicy="no-referrer"
-              />
-
-              <button
-                type="button"
-                onClick={() => onOpenImageLightbox(currentImage, project.title)}
-                className="absolute bottom-3 right-3 bg-neutral-950/90 hover:bg-red-600 border border-neutral-700 text-white px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 cursor-pointer"
-              >
-                <ZoomIn className="w-3.5 h-3.5" />
-                <span>Zoom</span>
-              </button>
-
-              {project.images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedImageIndex((prev) =>
-                        prev === 0 ? project.images.length - 1 : prev - 1
-                      )
-                    }
-                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-neutral-950/90 hover:bg-red-600 text-white rounded-full border border-neutral-700 cursor-pointer"
-                    aria-label="Previous screenshot"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedImageIndex((prev) =>
-                        prev === project.images.length - 1 ? 0 : prev + 1
-                      )
-                    }
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-neutral-950/90 hover:bg-red-600 text-white rounded-full border border-neutral-700 cursor-pointer"
-                    aria-label="Next screenshot"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {project.images.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {project.images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedImageIndex(idx)}
-                    className={`w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
-                      selectedImageIndex === idx
-                        ? 'border-red-600'
-                        : 'border-neutral-800 opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`Preview ${idx + 1}`}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Problem / Action / Result */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div className="bg-[#070707] border border-neutral-800 rounded-lg p-4">
-              <div className="text-xs font-mono text-red-500 font-semibold uppercase mb-1.5">
+        {/* Modal Body */}
+        <div className="p-6 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-neutral-200">
+            <div>
+              <h3 className="font-mono text-xs font-semibold text-red-600 mb-2">
                 Problem
-              </div>
-              <p className="text-neutral-300 leading-relaxed text-xs sm:text-sm">
+              </h3>
+              <p className="text-sm text-neutral-700 leading-relaxed">
                 {project.problem}
               </p>
             </div>
-
-            <div className="bg-[#070707] border border-neutral-800 rounded-lg p-4">
-              <div className="text-xs font-mono text-white font-semibold uppercase mb-1.5">
-                What I Did
-              </div>
-              <p className="text-neutral-300 leading-relaxed text-xs sm:text-sm">
+            <div>
+              <h3 className="font-mono text-xs font-semibold text-neutral-950 mb-2">
+                What I Built & Configured
+              </h3>
+              <p className="text-sm text-neutral-700 leading-relaxed">
                 {project.whatIDid}
               </p>
             </div>
-
-            <div className="bg-[#070707] border border-neutral-800 rounded-lg p-4">
-              <div className="text-xs font-mono text-red-400 font-semibold uppercase mb-1.5">
-                Result
-              </div>
-              <p className="text-neutral-300 leading-relaxed text-xs sm:text-sm">
+            <div>
+              <h3 className="font-mono text-xs font-semibold text-red-600 mb-2">
+                Verified Result
+              </h3>
+              <p className="text-sm text-neutral-950 font-medium leading-relaxed">
                 {project.result}
               </p>
             </div>
           </div>
 
-          {/* Tools */}
-          <div className="text-xs font-mono text-neutral-400">
-            <span className="text-white font-semibold">Tools: </span>
-            {project.toolsUsed.join(' · ')}
+          <div>
+            <h3 className="font-mono text-xs font-semibold text-neutral-500 mb-2">
+              Tools & Technologies
+            </h3>
+            <p className="text-sm font-mono text-neutral-900">
+              {project.toolsUsed.join(' · ')}
+            </p>
           </div>
-        </div>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-neutral-800 bg-[#070707] flex items-center justify-between">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-mono font-semibold"
-          >
-            <Github className="w-4 h-4" />
-            <span>Open GitHub Repository</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          {project.images.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="font-mono text-xs font-semibold text-neutral-500">
+                Verification Screenshots (Click to enlarge)
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.images.map((img, i) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() =>
+                      onOpenImageLightbox(
+                        img,
+                        `${project.title} — Screenshot ${i + 1}`
+                      )
+                    }
+                    className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 text-left"
+                  >
+                    <img
+                      src={img}
+                      alt={`${project.title} screenshot ${i + 1}`}
+                      referrerPolicy="no-referrer"
+                      className="w-full aspect-video object-cover"
+                    />
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black/80 text-white text-xs font-medium">
+                      <Maximize2 className="w-3 h-3" /> Enlarge
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-neutral-200 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-lg cursor-pointer"
-          >
-            Close
-          </button>
+          <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              Open Full Repository on GitHub
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 border border-neutral-300 hover:border-neutral-950 text-neutral-900 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </div>
     </div>

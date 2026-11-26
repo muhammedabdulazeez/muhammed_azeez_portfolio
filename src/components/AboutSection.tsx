@@ -1,4 +1,4 @@
-import { FileText, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO, TEACHING_TOPICS } from '../data/portfolioData';
 
 interface AboutSectionProps {
@@ -7,94 +7,122 @@ interface AboutSectionProps {
 
 export function AboutSection({ onOpenResume }: AboutSectionProps) {
   return (
-    <section id="about" className="py-16 sm:py-20 border-b border-neutral-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-2">
-            Background & Instruction
-          </p>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            About Me & Teaching Focus
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left: Concise Background */}
-          <div className="lg:col-span-7 surface-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+    <section id="about" className="bg-white text-neutral-950 py-16 lg:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Column: Background & Direct Value */}
+          <div className="lg:col-span-7 space-y-6">
             <div>
-              <h3 className="font-display text-lg font-bold text-white mb-3">
-                Background
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-4">
-                Trained in Ethical Hacking at Aptech Computer Education (Credit Grade) and certified in Google Cloud Cybersecurity, AWS IAM, and NDPC GRC compliance.
+              <p className="font-mono text-xs font-semibold text-red-600 tracking-wide">
+                Background & Approach
               </p>
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-6">
-                I also instruct and mentor learners on foundational cloud security, web testing workflows, and identity defense, turning technical topics into practical hands-on labs.
-              </p>
-
-              <h4 className="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-3">
-                Topics Taught
-              </h4>
-              <ul className="space-y-2 text-sm text-neutral-300">
-                {TEACHING_TOPICS.map((topic, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-red-500 font-mono">0{idx + 1}.</span>
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2
+                className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950"
+                style={{ textWrap: 'balance' }}
+              >
+                Practical Cloud Defense & Offensive Verification
+              </h2>
             </div>
 
-            <div className="mt-6 pt-5 border-t border-neutral-800 flex flex-wrap items-center gap-4 text-xs font-mono">
+            <div className="space-y-4 text-base text-neutral-700 leading-relaxed">
+              <p>
+                My approach to cloud and application security is straightforward: verify every control empirically rather than assuming default configurations are safe.
+              </p>
+              <p>
+                Across AWS and Google Cloud labs, I scope IAM roles down to exact required permissions, verify access boundaries with Policy Analyzer, inspect VPC firewall packet drops in Cloud Logging, and pair web apps with centralized Keycloak OIDC + MFA so authorization checks hold under testing.
+              </p>
+              <p>
+                Alongside hands-on engineering, I teach core cloud security and ethical hacking concepts to learners and publish technical notes on{' '}
+                <a
+                  href={PERSONAL_INFO.medium}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-neutral-950 underline decoration-red-600 underline-offset-4 hover:text-red-600"
+                >
+                  Medium
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span className="block font-mono text-xs text-neutral-500">
+                  Location & Mobility
+                </span>
+                <span className="mt-1 block font-semibold text-neutral-950">
+                  {PERSONAL_INFO.location}
+                </span>
+              </div>
+              <div>
+                <span className="block font-mono text-xs text-neutral-500">
+                  Target Roles
+                </span>
+                <span className="mt-1 block font-semibold text-neutral-950">
+                  {PERSONAL_INFO.availability}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 bg-neutral-950 hover:bg-red-600 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <FileText className="w-4 h-4" />
+                View Full Resume / CV
+              </button>
               <a
                 href={PERSONAL_INFO.medium}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white hover:text-red-500 font-semibold"
+                className="inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 border border-neutral-300 hover:border-neutral-950 text-neutral-900 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Read Technical Write-ups on Medium</span>
-                <ExternalLink className="w-3.5 h-3.5 text-red-500" />
+                Read Write-ups on Medium
+                <ArrowUpRight className="w-4 h-4 text-red-600" />
               </a>
             </div>
           </div>
 
-          {/* Right: Work Readiness */}
-          <div className="lg:col-span-5 surface-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Right Column: Teaching Experience & Core Topics */}
+          <div className="lg:col-span-5 bg-neutral-100 border border-neutral-200 rounded-xl p-6 sm:p-8 space-y-6">
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-2">
-                Work Availability
+              <p className="font-mono text-xs font-semibold text-red-600 tracking-wide">
+                Teaching & Mentorship
               </p>
-              <h3 className="font-display text-lg font-bold text-white mb-3">
-                Ready for Security Teams
+              <h3 className="mt-2 font-display text-2xl font-bold text-neutral-950">
+                Cybersecurity Instruction Topics
               </h3>
-              <p className="text-sm text-neutral-300 leading-relaxed mb-6">
-                Available immediately for Cloud Security Analyst, Junior Penetration Tester, IAM Specialist, or Security Intern roles.
+              <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
+                Teaching complex security architecture reinforces clear documentation and team communication skills. Core topics I teach and demonstrate:
               </p>
-
-              <div className="space-y-3 text-xs font-mono border-t border-neutral-800 pt-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-neutral-500">Target Roles</span>
-                  <span className="text-white text-right">Analyst / AppSec / Intern</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-neutral-500">Work Mode</span>
-                  <span className="text-white text-right">Remote / Hybrid / On-Site</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-neutral-500">Location</span>
-                  <span className="text-white text-right">Lagos, Nigeria</span>
-                </div>
-              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className="mt-6 w-full flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold text-neutral-950 bg-white hover:bg-neutral-200 rounded-lg cursor-pointer"
-            >
-              <FileText className="w-4 h-4 text-red-600" />
-              <span>View Full Resume / CV</span>
-            </button>
+            <ol className="divide-y divide-neutral-200 border-t border-neutral-200">
+              {TEACHING_TOPICS.map((topic, index) => (
+                <li key={topic} className="py-3.5 flex items-baseline gap-3">
+                  <span className="font-mono text-xs font-semibold text-red-600 tabular-nums shrink-0">
+                    0{index + 1}.
+                  </span>
+                  <span className="text-sm font-medium text-neutral-900">
+                    {topic}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="pt-2 border-t border-neutral-200 flex items-center justify-between text-xs font-mono text-neutral-600">
+              <span>Practice Labs</span>
+              <a
+                href={PERSONAL_INFO.tryhackme}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-neutral-950 hover:text-red-600"
+              >
+                TryHackMe Profile <ArrowUpRight className="w-3.5 h-3.5 text-red-600" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
