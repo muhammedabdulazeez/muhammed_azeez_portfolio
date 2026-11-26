@@ -57,7 +57,7 @@ export const PERSONAL_INFO = {
   credly: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
   stats: [
     { label: 'GitHub Security Projects', value: '7' },
-    { label: 'Verified Credentials', value: '7' },
+    { label: 'Verified Credentials', value: '9' },
     { label: 'Cloud Platforms', value: 'AWS & GCP' },
     { label: 'Work Availability', value: 'Immediate' },
   ]
@@ -267,6 +267,28 @@ export const CERTIFICATES: Certificate[] = [
     image: '/assets/aistudio/cert-grc_a50a8f53.jpg',
     verifyUrl: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
     summary: 'Governance, Risk, Compliance, and Nigeria Data Protection (NDPR 2019) privacy controls.'
+  },
+  {
+    id: 'cert-thm-hacker-holidays',
+    title: 'Hacker Holidays — Byte Lotus CTF',
+    issuer: 'TryHackMe',
+    issuerCategory: 'offensive',
+    date: 'Aug 17, 2026',
+    image: '/assets/aistudio/cert-thm-hacker_a8a31ec5.jpg',
+    credentialId: 'Certificate ID: THM-RDQNE3PC3T',
+    verifyUrl: 'https://tryhackme.com/p/Muhammedazeez770',
+    summary: 'Completed offensive security exploitation challenges in the TryHackMe Hacker Holidays Byte Lotus event.'
+  },
+  {
+    id: 'cert-thm-love-at-first-breach',
+    title: 'Love at First Breach — CTF',
+    issuer: 'TryHackMe',
+    issuerCategory: 'offensive',
+    date: 'Feb 25, 2026',
+    image: '/assets/aistudio/cert-thm-ctf_706ad167.jpg',
+    credentialId: 'Certificate ID: THM-DLLIEGZZT8',
+    verifyUrl: 'https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-DLLIEGZZT8.pdf',
+    summary: 'Solved real-world offensive security CTF challenges and practical vulnerability problem-solving scenarios.'
   }
 ];
 

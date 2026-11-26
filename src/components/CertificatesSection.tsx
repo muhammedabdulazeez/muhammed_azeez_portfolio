@@ -7,7 +7,7 @@ interface CertificatesSectionProps {
 }
 
 const CERT_CATEGORIES: { key: 'all' | Certificate['issuerCategory']; label: string }[] = [
-  { key: 'all', label: 'All Credentials (7)' },
+  { key: 'all', label: `All Credentials (${CERTIFICATES.length})` },
   { key: 'cloud', label: 'AWS & Google Cloud' },
   { key: 'offensive', label: 'Ethical Hacking' },
   { key: 'grc', label: 'Threat & GRC' },
