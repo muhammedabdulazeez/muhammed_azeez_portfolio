@@ -137,15 +137,34 @@ export function ProjectModal({
           )}
 
           <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
-            >
-              Open Full Repository on GitHub
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-red-600 hover:bg-neutral-950 text-white text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+                >
+                  Open Live Interactive Lab
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    project.liveUrl
+                      ? 'border border-neutral-300 hover:border-neutral-950 text-neutral-950 bg-white'
+                      : 'bg-red-600 hover:bg-neutral-950 text-white'
+                  }`}
+                >
+                  Open Full Repository on GitHub
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+            </div>
             <button
               type="button"
               onClick={onClose}

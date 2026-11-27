@@ -385,12 +385,12 @@ export function Navbar({
                         </div>
                       </button>
                       <a
-                        href={project.githubUrl}
+                        href={project.liveUrl || project.githubUrl || '#projects'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 rounded shrink-0"
                       >
-                        GitHub <ArrowUpRight className="w-3 h-3" />
+                        {project.liveUrl ? 'Live Lab' : 'GitHub'} <ArrowUpRight className="w-3 h-3" />
                       </a>
                     </div>
                   ))

@@ -121,15 +121,30 @@ export function ResumeDocument() {
                 </span>
               </div>
 
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-red-600 hover:underline mt-0.5 break-all"
-              >
-                {project.githubUrl}
-                <ArrowUpRight className="w-3 h-3 shrink-0 print:hidden" />
-              </a>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-0.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-red-600 hover:underline break-all"
+                  >
+                    {project.liveUrl}
+                    <ArrowUpRight className="w-3 h-3 shrink-0 print:hidden" />
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-red-600 hover:underline break-all"
+                  >
+                    {project.githubUrl}
+                    <ArrowUpRight className="w-3 h-3 shrink-0 print:hidden" />
+                  </a>
+                )}
+              </div>
 
               <ul className="mt-2 space-y-1 text-xs sm:text-[13px] text-neutral-700 leading-relaxed list-disc pl-4">
                 <li>

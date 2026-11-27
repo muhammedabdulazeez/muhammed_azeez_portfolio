@@ -7,7 +7,8 @@ export interface Project {
   whatIDid: string;
   result: string;
   toolsUsed: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   thumbnail?: string;
   images: string[];
   date: string;
@@ -56,7 +57,7 @@ export const PERSONAL_INFO = {
   tryhackme: 'https://tryhackme.com/p/Muhammedazeez770',
   credly: 'https://www.credly.com/users/muhammed-abdul-azeez.4c97459e',
   stats: [
-    { label: 'GitHub Security Projects', value: '7' },
+    { label: 'Cloud & Security Projects', value: '10' },
     { label: 'Verified Credentials', value: '9' },
     { label: 'Cloud Platforms', value: 'AWS & GCP' },
     { label: 'Work Availability', value: 'Immediate' },
@@ -71,7 +72,7 @@ export const PROBLEMS_I_SOLVE: ProblemSolution[] = [
   },
   {
     problem: 'Exposed cloud instances and open ports',
-    solution: 'Segment VPC subnets, enforce tagged firewall rules, and inspect packet logs.',
+    solution: 'Segment multi-VPC networks, enforce peering & firewall rules, and monitor traffic logs.',
     impact: 'Blocks unauthorized probes and shrinks attack surface.'
   },
   {
@@ -80,13 +81,53 @@ export const PROBLEMS_I_SOLVE: ProblemSolution[] = [
     impact: 'Stops credential stuffing and unauthorized route access.'
   },
   {
-    problem: 'Unsecured buckets, databases, and containers',
-    solution: 'Lock down Cloud Storage/SQL access and deploy HTTPS services on Cloud Run.',
-    impact: 'Prevents data exposure and removes VM patching overhead.'
+    problem: 'Unmonitored cloud workloads, buckets, and containers',
+    solution: 'Set up Cloud Monitoring alerts, lock Storage/SQL access, and run Cloud Run over HTTPS.',
+    impact: 'Catches anomalies early and prevents data exposure.'
   }
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'gcp-vpc-peering-showcase',
+    title: 'GCP VPC Network Peering — Architecture & Lab',
+    category: 'cloud',
+    categoryLabel: 'VPC Peering',
+    problem: 'Separate Google Cloud VPC networks default to full isolation, blocking private internal communication.',
+    whatIDid: 'Configured bi-directional VPC Network Peering across RFC 1918 subnets, validated CIDR non-overlap, and built an interactive ping & route simulator.',
+    result: 'Verified private internal ICMP connectivity across peered VPCs without public internet exposure.',
+    toolsUsed: ['GCP VPC Peering', 'RFC 1918 Routing', 'CIDR Validation', 'ICMP Testing', 'gcloud CLI'],
+    liveUrl: 'https://configuring-vpc-network-peering-acr.vercel.app/',
+    images: [],
+    date: '2026'
+  },
+  {
+    id: 'gcp-multi-vpc-explorer',
+    title: 'GCP Multi-VPC Architecture & Multi-NIC Routing',
+    category: 'cloud',
+    categoryLabel: 'Multi-VPC & IaC',
+    problem: 'Workloads across separate tiers need strict network segmentation alongside multi-NIC routing control.',
+    whatIDid: 'Built multi-VPC networks with multi-NIC routing, Terraform/gcloud IaC configurations, and an interactive lab inventory.',
+    result: 'Delivered segmented multi-VPC routing with verified interface isolation and repeatable IaC blueprints.',
+    toolsUsed: ['Multi-VPC Networks', 'Multi-NIC Routing', 'Terraform', 'gcloud CLI', 'Firewall Rules'],
+    liveUrl: 'https://vpcproject.vercel.app/#inventory',
+    githubUrl: 'https://github.com/muhammedabdulazeez/working-with-multiple-vpc-networks-multi-nic-routing',
+    images: [],
+    date: '2026'
+  },
+  {
+    id: 'gcp-cloud-monitoring-lab',
+    title: 'Google Cloud Monitoring & Observability Lab',
+    category: 'infrastructure',
+    categoryLabel: 'Cloud Observability',
+    problem: 'Unmonitored compute metrics and missing alert thresholds delay detection of outages or abnormal load.',
+    whatIDid: 'Configured Google Cloud Monitoring uptime checks, alerting policies, metric tracking, and an interactive observability guide.',
+    result: 'Established real-time cloud resource visibility and actionable alert telemetry.',
+    toolsUsed: ['Cloud Monitoring', 'Cloud Logging', 'Uptime Checks', 'Alert Policies', 'Observability'],
+    liveUrl: 'https://monitor-resources-with-google-cloud-dusky.vercel.app/',
+    images: [],
+    date: '2026'
+  },
   {
     id: 'authshield-360',
     title: 'AuthShield 360 — Zero-Trust IAM & OIDC Portal',
@@ -301,9 +342,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'cloud',
-    title: 'Cloud Infrastructure & Network Defense',
-    howIUseIt: 'Segment VPC subnets, restrict traffic with target-tagged firewall rules, inspect Cloud Logging, and secure Cloud Run apps.',
-    tools: ['GCP VPC', 'Firewall Rules', 'Cloud Logging', 'Cloud Run', 'Cloud Storage', 'Cloud SQL']
+    title: 'Cloud Infrastructure, Networking & Observability',
+    howIUseIt: 'Architect Multi-VPC and peered networks, automate IaC with Terraform, enforce firewall rules, and track uptime & alerts in Cloud Monitoring.',
+    tools: [
+      'VPC Peering',
+      'Multi-VPC & Multi-NIC',
+      'Terraform IaC',
+      'Cloud Monitoring',
+      'Cloud Logging',
+      'Firewall Rules',
+      'Cloud Run',
+      'Cloud Storage & SQL'
+    ]
   },
   {
     id: 'offensive',
@@ -322,12 +372,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const TEACHING_TOPICS = [
   'AWS & GCP IAM Least-Privilege Design',
   'Keycloak Zero-Trust OIDC & MFA',
-  'VPC Firewall Hardening & Traffic Logs',
+  'VPC Peering, Firewalls & Cloud Monitoring',
   'Vulnerability Assessment & Ethical Hacking'
 ];
 
 export const CV_DATA = {
-  summary: 'Cloud Security Analyst and Ethical Hacker focused on AWS/GCP least-privilege IAM, VPC network hardening, and Zero-Trust Keycloak OIDC/MFA. Certified via Cisco, AWS, Google Cloud, and Aptech.',
+  summary: 'Cloud Security Analyst and Ethical Hacker focused on AWS/GCP least-privilege IAM, Multi-VPC network peering & firewalls, Cloud Monitoring observability, and Zero-Trust Keycloak OIDC/MFA. Certified via Cisco, AWS, Google Cloud, and Aptech.',
   education: [
     {
       degree: 'Smart Professional - Ethical Hacking (Credit Grade)',
@@ -342,10 +392,10 @@ export const CV_DATA = {
   ],
   coreCompetencies: [
     'AWS & GCP IAM Least Privilege & Policy Auditing',
-    'VPC Network Segmentation, Firewall Rules & Logging',
+    'VPC Peering, Multi-VPC Routing, Terraform & Firewall Rules',
+    'Google Cloud Monitoring, Alerting & Cloud Logging',
     'Keycloak Zero-Trust OIDC, RBAC & TOTP MFA',
     'Cloud Storage, Cloud SQL & Serverless Cloud Run',
-    'Ethical Hacking, Vulnerability Scanning & CVSS Triage',
-    'Cyber Threat Management, Incident Response & NDPC GRC'
+    'Ethical Hacking, Vulnerability Scanning & CVSS Triage'
   ]
 };

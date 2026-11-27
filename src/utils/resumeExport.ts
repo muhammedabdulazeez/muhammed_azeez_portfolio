@@ -42,7 +42,8 @@ export function buildResumePlainText(): string {
   lines.push('-'.repeat(40));
   for (const project of PROJECTS) {
     lines.push(`${project.title} (${project.categoryLabel}, ${project.date})`);
-    lines.push(`Repository: ${project.githubUrl}`);
+    if (project.liveUrl) lines.push(`Live Lab: ${project.liveUrl}`);
+    if (project.githubUrl) lines.push(`Repository: ${project.githubUrl}`);
     lines.push(`* Problem: ${project.problem}`);
     lines.push(`* Action: ${project.whatIDid}`);
     lines.push(`* Result: ${project.result}`);
@@ -88,14 +89,16 @@ export function downloadResumeWordDoc(): void {
   ).join('');
 
   const projectsHtml = PROJECTS.map(
-    (p) => `
+    (p) => {
+      const linkUrl = p.liveUrl || p.githubUrl || '';
+      return `
       <div style="margin: 0 0 10pt 0;">
         <p style="margin: 0 0 2pt 0; font-size: 10.5pt;">
           <strong>${escapeHtml(p.title)}</strong>
           <span style="float: right; color: #52525b; font-size: 9.5pt;">${escapeHtml(p.date)}</span>
         </p>
         <p style="margin: 0 0 3pt 0; font-size: 9pt; color: #dc2626;">
-          ${escapeHtml(p.categoryLabel)} | <a href="${escapeHtml(p.githubUrl)}" style="color: #dc2626; text-decoration: none;">${escapeHtml(p.githubUrl)}</a>
+          ${escapeHtml(p.categoryLabel)}${linkUrl ? ` | <a href="${escapeHtml(linkUrl)}" style="color: #dc2626; text-decoration: none;">${escapeHtml(linkUrl)}</a>` : ''}
         </p>
         <ul style="margin: 2pt 0 0 16pt; padding: 0; font-size: 9.5pt; line-height: 1.4;">
           <li style="margin-bottom: 2pt;"><strong>Challenge:</strong> ${escapeHtml(p.problem)}</li>
@@ -103,7 +106,8 @@ export function downloadResumeWordDoc(): void {
           <li><strong>Verified Outcome:</strong> ${escapeHtml(p.result)} <em>(${escapeHtml(p.toolsUsed.join(', '))})</em></li>
         </ul>
       </div>
-    `
+    `;
+    }
   ).join('');
 
   const certsHtml = CERTIFICATES.map(
