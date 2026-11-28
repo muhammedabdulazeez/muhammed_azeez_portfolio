@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -12,8 +12,8 @@ body {
   color: #09090b;
 }
 
-h1, h2, .font-display {
-  font-family: var(--font-display);
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-sans);
 }
 
 @keyframes heroFadeUp {
@@ -28,19 +28,19 @@ h1, h2, .font-display {
 }
 
 .hero-enter {
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-enter-1 {
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+  animation: heroFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
 }
 
 .hero-enter-2 {
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  animation: heroFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
 .hero-enter-3 {
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+  animation: heroFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {

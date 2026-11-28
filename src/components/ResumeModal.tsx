@@ -61,8 +61,8 @@ export function ResumeModal({
         {/* Sticky Document Action Bar */}
         <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-white border-b border-neutral-200">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold text-red-600">
-              Standalone Resume Document
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1e3a5f]">
+              Curriculum Vitae (PDF Template)
             </span>
             <button
               type="button"
@@ -70,7 +70,7 @@ export function ResumeModal({
               className="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 hover:text-neutral-950 underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <Maximize2 className="w-3.5 h-3.5" />
-              Full-Page View
+              Full-Page CV
             </button>
           </div>
 
@@ -78,10 +78,10 @@ export function ResumeModal({
             <button
               type="button"
               onClick={downloadResumeWordDoc}
-              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 bg-[#1e3a5f] hover:bg-neutral-950 text-white text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
             >
               <FileDown className="w-3.5 h-3.5" />
-              Download Word (.doc)
+              Download CV (.doc)
             </button>
 
             <button
@@ -114,10 +114,10 @@ export function ResumeModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 bg-red-600 hover:bg-neutral-950 text-white text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
             >
               <Printer className="w-3.5 h-3.5" />
-              Print / PDF
+              Print / Save PDF
             </button>
 
             <button

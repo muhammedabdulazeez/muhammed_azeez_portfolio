@@ -1,3 +1,12 @@
+export type PageId =
+  | 'home'
+  | 'projects'
+  | 'credentials'
+  | 'tools'
+  | 'experience'
+  | 'contact'
+  | 'resume';
+
 export interface Project {
   id: string;
   title: string;
@@ -37,6 +46,16 @@ export interface ProblemSolution {
   problem: string;
   solution: string;
   impact: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  location: string;
+  period: string;
+  type: string;
+  highlights: string[];
 }
 
 export const PERSONAL_INFO = {
@@ -369,6 +388,35 @@ export const SKILL_GROUPS: SkillGroup[] = [
   }
 ];
 
+export const WORK_EXPERIENCE: ExperienceItem[] = [
+  {
+    id: 'aptech-instructor',
+    role: 'Cybersecurity Instructor',
+    organization: 'Aptech Akowonjo',
+    location: 'Lagos, Nigeria',
+    period: 'Mid-2025 – Present',
+    type: 'Instruction & Lab Architecture',
+    highlights: [
+      'Teach penetration testing, ethical hacking, and network security through practical hands-on labs.',
+      'Built a segmented VMware lab environment with Kali Linux, Metasploitable, and Windows VMs.',
+      'Delivered modules on subnetting, MITM attacks, DNS poisoning, DoS/DDoS, phishing simulation (GoPhish, SET), and password attacks.'
+    ]
+  },
+  {
+    id: 'sardonyx-intern',
+    role: 'Penetration Testing Intern',
+    organization: 'Sardonyx Limited',
+    location: 'Lagos, Nigeria',
+    period: 'Jan 2024 – Jun 2024',
+    type: 'Offensive Security & VAPT',
+    highlights: [
+      'Executed web application and network penetration tests across multiple partner organizations.',
+      'Identified IDOR, XSS, SQL injection, weak authentication, misconfigurations, and insecure APIs.',
+      'Authored structured VAPT reports detailing risk ratings and remediation steps.'
+    ]
+  }
+];
+
 export const TEACHING_TOPICS = [
   'AWS & GCP IAM Least-Privilege Design',
   'Keycloak Zero-Trust OIDC & MFA',
@@ -377,17 +425,73 @@ export const TEACHING_TOPICS = [
 ];
 
 export const CV_DATA = {
-  summary: 'Cloud Security Analyst and Ethical Hacker focused on AWS/GCP least-privilege IAM, Multi-VPC network peering & firewalls, Cloud Monitoring observability, and Zero-Trust Keycloak OIDC/MFA. Certified via Cisco, AWS, Google Cloud, and Aptech.',
-  education: [
+  roleLine: 'Security Engineer | Cloud Security | Network Security',
+  locationLine: 'Ipaja Command, Lagos, Nigeria',
+  summary:
+    'Security engineer focused on cloud security, with a hands-on foundation in network security and offensive testing. Completed the Google Cloud Cybersecurity Certificate, Cisco Ethical Hacker & Cyber Threat Management, AWS Educate Getting Started with Security, and AWS Cloud Practitioner Essentials, and documented hands-on labs covering VPC Network Peering, Multi-VPC & Multi-NIC routing, Cloud Monitoring observability, least-privilege IAM, Zero-Trust OIDC/MFA (AuthShield 360), and incident response. Background includes a penetration testing internship at Sardonyx Limited, 100+ TryHackMe labs, and teaching penetration testing and network security at Aptech Akowonjo, alongside NDPR-aligned GRC training.',
+  certificationsList: [
+    'AWS Educate Getting Started with Security — Amazon Web Services (Credly), November 26, 2026',
+    'Ethical Hacker — Cisco Networking Academy (Credly), November 24, 2026',
+    'Cyber Threat Management — Cisco Networking Academy (Credly), November 23, 2026',
+    'Google Cloud Cybersecurity Certificate — Google Cloud (Credly ID: 23437b0f-7fad-4048-94d1-32d051f90094), October 14, 2026',
+    'AWS Cloud Practitioner Essentials — AWS Training & Certification, October 11, 2026',
+    'GRC (Governance, Risk & Compliance) Course — Elevify, 34 hours, NDPR-aligned (2026)',
+    'Break Into GRC: Mindset, Methods, Skills — SimplyCyber Academy, March 2026, 4.5 CEU hours',
+    'Certified Cybersecurity Educator Professional (CCEP) — Red Team Leaders, December 2025',
+    'Smart Professional – Ethical Hacking — Aptech Computer Education (Grade: Credit, Sr No: 022379), Aug/Nov 2025',
+    'Vulnerability and Penetration Testing Certificate — Alison',
+    'TryHackMe — 100+ labs completed, Hacker Holidays Byte Lotus CTF (Aug 2026) & Love at First Breach CTF (Feb 2026)',
+    'APIsec University & PortSwigger Web Security Academy — API security, OWASP API Top 10, practical web labs'
+  ],
+  technicalSkillsList: [
     {
-      degree: 'Smart Professional - Ethical Hacking (Credit Grade)',
-      institution: 'Aptech Computer Education',
-      year: '2025'
+      label: 'Cloud security',
+      detail:
+        'Google Cloud IAM & custom roles (Policy Analyzer), AWS IAM Users & Groups, VPC Network Peering, Multi-VPC & Multi-NIC routing, Cloud Monitoring & Alerting, Security Command Center, Cloud Logging & Logs Explorer, BigQuery log analysis, Cloud Storage, Cloud SQL, Cloud Run, Backup & DR, shared responsibility'
     },
     {
-      degree: 'GRC Certification (34 Hours)',
-      institution: 'Elevify / NDPC Framework',
-      year: '2026'
+      label: 'Networking',
+      detail:
+        'TCP/IP & OSI model, subnetting & RFC 1918 CIDR validation, VPC & subnet segmentation, stateful firewall rule design, L4/L7 load balancing, VPN & interconnect concepts, DNS, packet analysis with Wireshark and Nmap'
+    },
+    {
+      label: 'Identity & Zero-Trust',
+      detail:
+        'Keycloak 24, OAuth 2.0 / OIDC, mandatory TOTP MFA, strict route-level RBAC enforcement, custom read-only audit roles'
+    },
+    {
+      label: 'Network attack and defense',
+      detail:
+        'ARP spoofing & MITM labs (Bettercap, Ettercap), DNS poisoning, DoS testing (hping3, slowhttptest), with defensive countermeasures'
+    },
+    {
+      label: 'Automation and IaC',
+      detail: 'Terraform, gcloud CLI, Docker, Python, Bash, CI/CD & DevSecOps concepts'
+    },
+    {
+      label: 'Detection and response',
+      detail:
+        'NIST incident response lifecycle, MITRE ATT&CK, SIEM/SOAR concepts, IoCs, evidence preservation, BCDR (RTO/RPO)'
+    },
+    {
+      label: 'Application security',
+      detail: 'OWASP Top 10, Burp Suite Pro, OWASP ZAP, SQLmap, Metasploit, VAPT reporting with CVSS'
+    },
+    {
+      label: 'GRC',
+      detail: 'Risk assessment, compliance, NDPC / NDPR 2019 awareness, audit preparation'
+    }
+  ],
+  education: [
+    {
+      degree: 'Smart Professional – Ethical Hacking — Aptech Akowonjo, Lagos',
+      institution: 'Awarded with grade: Credit; credential issued November 2025',
+      year: 'Completed Aug 2025'
+    },
+    {
+      degree: 'GRC (Governance, Risk & Compliance) Certification — Elevify',
+      institution: '34 hours, aligned to Nigeria Data Protection Regulation (NDPR / NDPC)',
+      year: 'Completed 2026'
     }
   ],
   coreCompetencies: [
@@ -399,3 +503,4 @@ export const CV_DATA = {
     'Ethical Hacking, Vulnerability Scanning & CVSS Triage'
   ]
 };
+

@@ -1,261 +1,191 @@
-import { ArrowUpRight } from 'lucide-react';
 import {
   PERSONAL_INFO,
   CV_DATA,
   PROJECTS,
-  CERTIFICATES,
-  SKILL_GROUPS,
-  TEACHING_TOPICS,
+  WORK_EXPERIENCE,
 } from '../data/portfolioData';
 
 export function ResumeDocument() {
   return (
     <article
       aria-label="Curriculum Vitae of Muhammed Abdulazeez"
-      className="bg-white text-neutral-950 max-w-[820px] mx-auto px-6 py-8 sm:px-12 sm:py-12 print-only-sheet"
+      className="bg-white text-neutral-900 max-w-[820px] mx-auto px-6 py-8 sm:px-12 sm:py-11 print-only-sheet leading-[1.42]"
     >
-      {/* Document Header */}
-      <header className="pb-6 border-b-2 border-red-600">
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950">
-            {PERSONAL_INFO.fullName}
-          </h1>
-          <span className="font-mono text-xs font-medium text-neutral-600">
-            {PERSONAL_INFO.availability}
-          </span>
-        </div>
-
-        <p className="mt-1 text-base font-semibold text-red-600">
-          {PERSONAL_INFO.role}
+      {/* Document Header — Exact PDF Template Style */}
+      <header className="pb-4">
+        <h1 className="text-[26px] sm:text-[28px] font-extrabold tracking-tight text-[#1e3a5f] uppercase leading-tight">
+          {PERSONAL_INFO.name}
+        </h1>
+        <p className="mt-1 text-sm font-bold text-neutral-900">
+          {CV_DATA.roleLine}
         </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-neutral-700">
-          <span>{PERSONAL_INFO.location}</span>
-          <span aria-hidden="true">·</span>
+        <p className="mt-0.5 text-[13px] text-neutral-700">
+          {CV_DATA.locationLine}
+        </p>
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-neutral-800">
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
-            className="hover:text-red-600 underline decoration-neutral-300 underline-offset-4"
+            className="hover:text-[#1e3a5f] underline decoration-neutral-300 underline-offset-2"
           >
             {PERSONAL_INFO.email}
           </a>
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-neutral-800">
-          <a
-            href={PERSONAL_INFO.githubProjects}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-red-600 underline decoration-red-600/50 underline-offset-4"
-          >
-            github.com/muhammedabdulazeez/projects
-            <ArrowUpRight className="w-3 h-3 text-red-600 print:hidden" />
-          </a>
+          <span aria-hidden="true">•</span>
           <a
             href={PERSONAL_INFO.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-red-600 underline decoration-red-600/50 underline-offset-4"
+            className="hover:text-[#1e3a5f] underline decoration-neutral-300 underline-offset-2"
           >
             linkedin.com/in/timi-azeez36
-            <ArrowUpRight className="w-3 h-3 text-red-600 print:hidden" />
           </a>
+          <span aria-hidden="true">•</span>
+          <a
+            href={PERSONAL_INFO.githubProjects}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#1e3a5f] underline decoration-neutral-300 underline-offset-2"
+          >
+            github.com/muhammedabdulazeez
+          </a>
+          <span aria-hidden="true">•</span>
           <a
             href={PERSONAL_INFO.credly}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-red-600 underline decoration-red-600/50 underline-offset-4"
+            className="hover:text-[#1e3a5f] underline decoration-neutral-300 underline-offset-2"
           >
-            Credly Credentials
-            <ArrowUpRight className="w-3 h-3 text-red-600 print:hidden" />
+            Credly Verified
           </a>
         </div>
       </header>
 
-      {/* 1. Executive Summary */}
-      <section className="mt-6 space-y-2">
-        <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
+      {/* 1. PROFESSIONAL SUMMARY */}
+      <section className="mt-4">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
           Professional Summary
         </h2>
-        <p className="text-sm text-neutral-800 leading-relaxed pt-1">
+        <p className="mt-2.5 text-[13px] text-neutral-800 leading-[1.48]">
           {CV_DATA.summary}
         </p>
       </section>
 
-      {/* 2. Technical Skills Matrix */}
-      <section className="mt-6 space-y-3">
-        <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
-          Technical Skills & Security Capabilities
+      {/* 2. CERTIFICATIONS & TRAINING (COMPLETED) */}
+      <section className="mt-5">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
+          Certifications &amp; Training (Completed)
         </h2>
-        <div className="grid grid-cols-1 gap-2.5 pt-1 text-sm">
-          {SKILL_GROUPS.map((group) => (
-            <div key={group.id} className="leading-snug">
-              <p className="text-neutral-950">
-                <span className="font-bold">{group.title}: </span>
-                <span className="font-mono text-xs text-neutral-700">
-                  {group.tools.join(' · ')}
-                </span>
-              </p>
-              <p className="text-xs text-neutral-600 mt-0.5">{group.howIUseIt}</p>
-            </div>
-          ))}
-        </div>
+        <ul className="mt-2.5 space-y-1 text-[13px] text-neutral-800 list-disc pl-5">
+          {CV_DATA.certificationsList.map((certLine) => {
+            const parts = certLine.split(' — ');
+            if (parts.length > 1) {
+              return (
+                <li key={certLine}>
+                  <strong className="font-semibold text-neutral-950">{parts[0]}</strong>
+                  {' — '}
+                  {parts.slice(1).join(' — ')}
+                </li>
+              );
+            }
+            return <li key={certLine}>{certLine}</li>;
+          })}
+        </ul>
       </section>
 
-      {/* 3. Hands-On Cloud & Security Projects */}
-      <section className="mt-6 space-y-4">
-        <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
-          Cloud Security & Ethical Hacking Projects
+      {/* 3. TECHNICAL SKILLS */}
+      <section className="mt-5">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
+          Technical Skills
         </h2>
-        <div className="space-y-4 pt-1">
-          {PROJECTS.map((project) => (
-            <div
-              key={project.id}
-              className="pb-3.5 border-b border-neutral-200 last:border-b-0 break-inside-avoid"
-            >
+        <ul className="mt-2.5 space-y-1.5 text-[13px] text-neutral-800 list-disc pl-5">
+          {CV_DATA.technicalSkillsList.map((skill) => (
+            <li key={skill.label}>
+              <strong className="font-semibold text-neutral-950">{skill.label}:</strong>{' '}
+              {skill.detail}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4. PROFESSIONAL EXPERIENCE */}
+      <section className="mt-5">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
+          Professional Experience
+        </h2>
+        <div className="mt-2.5 space-y-4">
+          {WORK_EXPERIENCE.map((exp) => (
+            <div key={exp.id} className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-sm sm:text-base font-bold text-neutral-950">
-                  {project.title}
+                <h3 className="text-[13.5px] font-bold text-neutral-950">
+                  {exp.role} — {exp.organization}, {exp.location}
                 </h3>
-                <span className="font-mono text-xs text-neutral-500 tabular-nums">
-                  {project.categoryLabel} · {project.date}
+                <span className="text-[13px] italic text-neutral-800 tabular-nums">
+                  {exp.period}
                 </span>
               </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-0.5">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-red-600 hover:underline break-all"
-                  >
-                    {project.liveUrl}
-                    <ArrowUpRight className="w-3 h-3 shrink-0 print:hidden" />
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-red-600 hover:underline break-all"
-                  >
-                    {project.githubUrl}
-                    <ArrowUpRight className="w-3 h-3 shrink-0 print:hidden" />
-                  </a>
-                )}
-              </div>
-
-              <ul className="mt-2 space-y-1 text-xs sm:text-[13px] text-neutral-700 leading-relaxed list-disc pl-4">
-                <li>
-                  <span className="font-semibold text-neutral-950">Risk Addressed: </span>
-                  {project.problem}
-                </li>
-                <li>
-                  <span className="font-semibold text-neutral-950">Execution: </span>
-                  {project.whatIDid}
-                </li>
-                <li>
-                  <span className="font-semibold text-neutral-950">Verified Result: </span>
-                  {project.result}{' '}
-                  <span className="font-mono text-[11px] text-neutral-500">
-                    [{project.toolsUsed.join(', ')}]
-                  </span>
-                </li>
+              <ul className="mt-1 space-y-1 text-[13px] text-neutral-800 list-disc pl-5">
+                {exp.highlights.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4. Verified Certifications */}
-      <section className="mt-6 space-y-3 break-inside-avoid">
-        <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
-          Verified Certifications & Badges ({CERTIFICATES.length})
+      {/* 5. SELECTED SECURITY PROJECTS */}
+      <section className="mt-5">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
+          Selected Security Projects
         </h2>
-        <ul className="divide-y divide-neutral-100 pt-1 text-xs sm:text-[13px]">
-          {CERTIFICATES.map((cert) => (
-            <li
-              key={cert.id}
-              className="py-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1"
-            >
-              <div>
-                <span className="font-bold text-neutral-950">{cert.title}</span>
-                <span className="text-neutral-600"> — {cert.issuer}</span>
-                {cert.credentialId && (
-                  <span className="font-mono text-[11px] text-neutral-500">
+        <ul className="mt-2.5 space-y-1.5 text-[13px] text-neutral-800 list-disc pl-5">
+          {PROJECTS.map((project) => {
+            const url = project.liveUrl || project.githubUrl;
+            return (
+              <li key={project.id} className="break-inside-avoid">
+                <strong className="font-semibold text-neutral-950">
+                  {project.title}:
+                </strong>{' '}
+                {project.whatIDid} {project.result}
+                {url && (
+                  <>
                     {' '}
-                    ({cert.credentialId})
-                  </span>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#1e3a5f] underline decoration-[#1e3a5f]/40 underline-offset-2 break-all"
+                    >
+                      ({url})
+                    </a>
+                  </>
                 )}
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
-                  {cert.date}
-                </span>
-                <a
-                  href={cert.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[11px] font-semibold text-red-600 hover:underline print:hidden"
-                >
-                  Verify ↗
-                </a>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      {/* 5. Teaching & Write-ups + Education */}
-      <section className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 break-inside-avoid">
-        <div className="space-y-2.5">
-          <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
-            Teaching & Technical Writing
-          </h2>
-          <ul className="space-y-1 text-xs sm:text-[13px] text-neutral-700 list-disc pl-4 pt-1">
-            {TEACHING_TOPICS.map((topic) => (
-              <li key={topic}>{topic}</li>
-            ))}
-          </ul>
-          <p className="text-xs font-mono text-neutral-600 pt-1">
-            <a
-              href={PERSONAL_INFO.medium}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-red-600 underline decoration-neutral-300 underline-offset-4"
-            >
-              Medium Write-ups
-            </a>{' '}
-            ·{' '}
-            <a
-              href={PERSONAL_INFO.tryhackme}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-red-600 underline decoration-neutral-300 underline-offset-4"
-            >
-              TryHackMe Labs
-            </a>
-          </p>
-        </div>
-
-        <div className="space-y-2.5">
-          <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-red-600 pb-1 border-b border-neutral-950">
-            Education & Training
-          </h2>
-          <div className="space-y-2.5 pt-1">
-            {CV_DATA.education.map((edu) => (
-              <div key={edu.degree} className="text-xs sm:text-[13px]">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-bold text-neutral-950">{edu.degree}</span>
-                  <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
-                    {edu.year}
-                  </span>
-                </div>
-                <p className="text-neutral-600">{edu.institution}</p>
+      {/* 6. EDUCATION & PROFESSIONAL TRAINING */}
+      <section className="mt-5 break-inside-avoid">
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-[#1e3a5f] pb-1 border-b-[1.5px] border-[#1e3a5f]">
+          Education &amp; Professional Training
+        </h2>
+        <div className="mt-2.5 space-y-2.5">
+          {CV_DATA.education.map((edu) => (
+            <div key={edu.degree}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[13.5px] font-bold text-neutral-950">
+                  {edu.degree}
+                </span>
+                <span className="text-[13px] italic text-neutral-800 tabular-nums">
+                  {edu.year}
+                </span>
               </div>
-            ))}
-          </div>
+              <ul className="mt-0.5 text-[13px] text-neutral-800 list-disc pl-5">
+                <li>{edu.institution}</li>
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
     </article>

@@ -2,39 +2,60 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, Printer, FileDown, Copy, Check } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { HomeHighlightsSection } from './components/HomeHighlightsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CertificatesSection } from './components/CertificatesSection';
 import { SkillsSection } from './components/SkillsSection';
 import { AboutSection } from './components/AboutSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { ResumeDocument } from './components/ResumeDocument';
 import { LightboxModal } from './components/LightboxModal';
-import { Project, Certificate } from './data/portfolioData';
+import { Project, Certificate, PageId } from './data/portfolioData';
 import {
   buildResumePlainText,
   downloadResumeWordDoc,
   downloadResumeTextFile,
 } from './utils/resumeExport';
 
-function isResumeViewFromUrl(): boolean {
-  if (typeof window === 'undefined') return false;
+const VALID_PAGES: PageId[] = [
+  'home',
+  'projects',
+  'credentials',
+  'tools',
+  'experience',
+  'contact',
+  'resume',
+];
+
+function getInitialPageFromUrl(): PageId {
+  if (typeof window === 'undefined') return 'home';
   const params = new URLSearchParams(window.location.search);
-  return params.get('view') === 'resume' || window.location.hash === '#resume';
+  const view = params.get('view');
+  const page = params.get('page') as PageId | null;
+
+  if (view === 'resume' || window.location.hash === '#resume') {
+    return 'resume';
+  }
+  if (page && VALID_PAGES.includes(page)) {
+    return page;
+  }
+  return 'home';
 }
 
 export default function App() {
+  const [activePage, setActivePage] = useState<PageId>(getInitialPageFromUrl);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isStandaloneResume, setIsStandaloneResume] = useState(isResumeViewFromUrl);
   const [copied, setCopied] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
     const syncFromLocation = () => {
-      setIsStandaloneResume(isResumeViewFromUrl());
+      setActivePage(getInitialPageFromUrl());
     };
     window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('hashchange', syncFromLocation);
@@ -44,22 +65,19 @@ export default function App() {
     };
   }, []);
 
-  const enterStandaloneResume = () => {
+  const navigateTo = (page: PageId) => {
     setIsResumeOpen(false);
-    setIsStandaloneResume(true);
-    const url = new URL(window.location.href);
-    url.searchParams.set('view', 'resume');
-    window.history.pushState({}, '', url.toString());
-    window.scrollTo({ top: 0 });
-  };
-
-  const exitStandaloneResume = () => {
-    setIsStandaloneResume(false);
+    setActivePage(page);
     const url = new URL(window.location.href);
     url.searchParams.delete('view');
-    if (url.hash === '#resume') url.hash = '';
+    url.hash = '';
+    if (page === 'home') {
+      url.searchParams.delete('page');
+    } else {
+      url.searchParams.set('page', page);
+    }
     window.history.pushState({}, '', url.toString());
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleCopyText = async () => {
@@ -86,14 +104,14 @@ export default function App() {
     });
   };
 
-  if (isStandaloneResume) {
+  if (activePage === 'resume') {
     return (
       <div className="min-h-screen bg-neutral-100 text-neutral-950 selection:bg-red-600 selection:text-white print:bg-white">
         <header className="no-print sticky top-0 z-40 bg-white border-b border-neutral-200">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              onClick={exitStandaloneResume}
+              onClick={() => navigateTo('home')}
               className="inline-flex items-center gap-2 min-h-10 px-3 py-2 text-sm font-semibold text-neutral-950 hover:text-red-600 transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -104,10 +122,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={downloadResumeWordDoc}
-                className="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 bg-[#1e3a5f] hover:bg-neutral-950 text-white text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 <FileDown className="w-4 h-4" />
-                Download Word (.doc)
+                Download CV (.doc)
               </button>
 
               <button
@@ -140,7 +158,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 bg-red-600 hover:bg-neutral-950 text-white text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 <Printer className="w-4 h-4" />
                 Print / Save PDF
@@ -159,29 +177,53 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-neutral-950 selection:bg-red-600 selection:text-white">
-      <div className={isResumeOpen ? 'no-print' : undefined}>
+    <div className="min-h-screen flex flex-col bg-white text-neutral-950 selection:bg-red-600 selection:text-white">
+      <div className={`flex-1 flex flex-col ${isResumeOpen ? 'no-print' : ''}`}>
         <Navbar
+          activePage={activePage}
+          onNavigate={navigateTo}
           onOpenResume={() => setIsResumeOpen(true)}
           onSelectProject={setSelectedProject}
           onSelectCertificate={handleSelectCertificate}
         />
 
-        <main>
-          <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
+        <main className="flex-1">
+          {activePage === 'home' && (
+            <>
+              <HeroSection
+                onOpenResume={() => setIsResumeOpen(true)}
+                onNavigate={navigateTo}
+              />
+              <HomeHighlightsSection onNavigate={navigateTo} />
+            </>
+          )}
 
-          <ProjectsSection onSelectProject={setSelectedProject} />
+          {activePage === 'projects' && (
+            <ProjectsSection onSelectProject={setSelectedProject} />
+          )}
 
-          <CertificatesSection onSelectCertificate={handleSelectCertificate} />
+          {activePage === 'credentials' && (
+            <CertificatesSection onSelectCertificate={handleSelectCertificate} />
+          )}
 
-          <SkillsSection />
+          {activePage === 'tools' && (
+            <>
+              <SkillsSection />
+              <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+            </>
+          )}
 
-          <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+          {activePage === 'experience' && (
+            <>
+              <ExperienceSection />
+              <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+            </>
+          )}
 
-          <ContactSection />
+          {activePage === 'contact' && <ContactSection />}
         </main>
 
-        <Footer />
+        <Footer onNavigate={navigateTo} />
       </div>
 
       <ProjectModal
@@ -193,7 +235,7 @@ export default function App() {
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
-        onSwitchToStandalone={enterStandaloneResume}
+        onSwitchToStandalone={() => navigateTo('resume')}
       />
 
       <LightboxModal

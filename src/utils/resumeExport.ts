@@ -2,9 +2,7 @@ import {
   PERSONAL_INFO,
   CV_DATA,
   PROJECTS,
-  CERTIFICATES,
-  SKILL_GROUPS,
-  TEACHING_TOPICS,
+  WORK_EXPERIENCE,
 } from '../data/portfolioData';
 
 function escapeHtml(text: string): string {
@@ -18,167 +16,166 @@ function escapeHtml(text: string): string {
 export function buildResumePlainText(): string {
   const lines: string[] = [];
 
-  lines.push(PERSONAL_INFO.fullName.toUpperCase());
-  lines.push(PERSONAL_INFO.role);
+  lines.push(PERSONAL_INFO.name.toUpperCase());
+  lines.push(CV_DATA.roleLine);
+  lines.push(CV_DATA.locationLine);
   lines.push(
-    `${PERSONAL_INFO.location} | ${PERSONAL_INFO.email} | GitHub: ${PERSONAL_INFO.githubProjects} | LinkedIn: ${PERSONAL_INFO.linkedin} | Credly: ${PERSONAL_INFO.credly}`
+    `${PERSONAL_INFO.email} • LinkedIn: ${PERSONAL_INFO.linkedin} • GitHub: ${PERSONAL_INFO.githubProjects} • Credly: ${PERSONAL_INFO.credly}`
   );
   lines.push('');
 
   lines.push('PROFESSIONAL SUMMARY');
-  lines.push('-'.repeat(40));
+  lines.push('-'.repeat(50));
   lines.push(CV_DATA.summary);
   lines.push('');
 
-  lines.push('TECHNICAL SKILLS & SECURITY WORKFLOW');
-  lines.push('-'.repeat(40));
-  for (const group of SKILL_GROUPS) {
-    lines.push(`${group.title}: ${group.tools.join(', ')}`);
-    lines.push(`  Application: ${group.howIUseIt}`);
+  lines.push('CERTIFICATIONS & TRAINING (COMPLETED)');
+  lines.push('-'.repeat(50));
+  for (const certLine of CV_DATA.certificationsList) {
+    lines.push(`• ${certLine}`);
   }
   lines.push('');
 
-  lines.push('HANDS-ON SECURITY ENGINEERING PROJECTS');
-  lines.push('-'.repeat(40));
-  for (const project of PROJECTS) {
-    lines.push(`${project.title} (${project.categoryLabel}, ${project.date})`);
-    if (project.liveUrl) lines.push(`Live Lab: ${project.liveUrl}`);
-    if (project.githubUrl) lines.push(`Repository: ${project.githubUrl}`);
-    lines.push(`* Problem: ${project.problem}`);
-    lines.push(`* Action: ${project.whatIDid}`);
-    lines.push(`* Result: ${project.result}`);
-    lines.push(`* Stack: ${project.toolsUsed.join(', ')}`);
+  lines.push('TECHNICAL SKILLS');
+  lines.push('-'.repeat(50));
+  for (const skill of CV_DATA.technicalSkillsList) {
+    lines.push(`• ${skill.label}: ${skill.detail}`);
+  }
+  lines.push('');
+
+  lines.push('PROFESSIONAL EXPERIENCE');
+  lines.push('-'.repeat(50));
+  for (const exp of WORK_EXPERIENCE) {
+    lines.push(`${exp.role} — ${exp.organization}, ${exp.location} (${exp.period})`);
+    for (const bullet of exp.highlights) {
+      lines.push(`  • ${bullet}`);
+    }
     lines.push('');
   }
 
-  lines.push('VERIFIED CERTIFICATIONS & CREDENTIALS');
-  lines.push('-'.repeat(40));
-  for (const cert of CERTIFICATES) {
-    const idPart = cert.credentialId ? ` [${cert.credentialId}]` : '';
-    lines.push(`* ${cert.title} — ${cert.issuer} (${cert.date})${idPart}`);
-    lines.push(`  Verify: ${cert.verifyUrl}`);
+  lines.push('SELECTED SECURITY PROJECTS');
+  lines.push('-'.repeat(50));
+  for (const project of PROJECTS) {
+    const url = project.liveUrl || project.githubUrl || '';
+    lines.push(
+      `• ${project.title}: ${project.whatIDid} ${project.result}${url ? ` (${url})` : ''}`
+    );
   }
   lines.push('');
 
-  lines.push('CYBERSECURITY INSTRUCTION & TECHNICAL WRITING');
-  lines.push('-'.repeat(40));
-  for (const topic of TEACHING_TOPICS) {
-    lines.push(`* Instructor / Mentor Topic: ${topic}`);
-  }
-  lines.push(`* Technical Write-ups: ${PERSONAL_INFO.medium}`);
-  lines.push(`* Practical Labs: ${PERSONAL_INFO.tryhackme}`);
-  lines.push('');
-
-  lines.push('EDUCATION & SPECIALIZED TRAINING');
-  lines.push('-'.repeat(40));
+  lines.push('EDUCATION & PROFESSIONAL TRAINING');
+  lines.push('-'.repeat(50));
   for (const edu of CV_DATA.education) {
-    lines.push(`* ${edu.degree} — ${edu.institution} (${edu.year})`);
+    lines.push(`${edu.degree} (${edu.year})`);
+    lines.push(`  • ${edu.institution}`);
   }
 
   return lines.join('\n');
 }
 
 export function downloadResumeWordDoc(): void {
-  const skillsHtml = SKILL_GROUPS.map(
-    (g) => `
-      <p style="margin: 0 0 6pt 0; font-size: 10pt; line-height: 1.4;">
-        <strong>${escapeHtml(g.title)}:</strong> ${escapeHtml(g.tools.join(', '))}<br/>
-        <span style="color: #3f3f46;">${escapeHtml(g.howIUseIt)}</span>
-      </p>
-    `
-  ).join('');
+  const certsHtml = CV_DATA.certificationsList
+    .map((line) => {
+      const parts = line.split(' — ');
+      if (parts.length > 1) {
+        return `<li style="margin-bottom: 2.5pt;"><strong>${escapeHtml(parts[0])}</strong> — ${escapeHtml(parts.slice(1).join(' — '))}</li>`;
+      }
+      return `<li style="margin-bottom: 2.5pt;">${escapeHtml(line)}</li>`;
+    })
+    .join('');
 
-  const projectsHtml = PROJECTS.map(
-    (p) => {
-      const linkUrl = p.liveUrl || p.githubUrl || '';
-      return `
-      <div style="margin: 0 0 10pt 0;">
-        <p style="margin: 0 0 2pt 0; font-size: 10.5pt;">
-          <strong>${escapeHtml(p.title)}</strong>
-          <span style="float: right; color: #52525b; font-size: 9.5pt;">${escapeHtml(p.date)}</span>
+  const skillsHtml = CV_DATA.technicalSkillsList
+    .map(
+      (s) =>
+        `<li style="margin-bottom: 3pt;"><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.detail)}</li>`
+    )
+    .join('');
+
+  const experienceHtml = WORK_EXPERIENCE.map(
+    (exp) => `
+      <div style="margin: 0 0 8pt 0;">
+        <p style="margin: 0 0 2pt 0; font-size: 10pt;">
+          <strong>${escapeHtml(exp.role)} — ${escapeHtml(exp.organization)}, ${escapeHtml(exp.location)}</strong>
+          <span style="float: right; font-style: italic; color: #1f2937;">${escapeHtml(exp.period)}</span>
         </p>
-        <p style="margin: 0 0 3pt 0; font-size: 9pt; color: #dc2626;">
-          ${escapeHtml(p.categoryLabel)}${linkUrl ? ` | <a href="${escapeHtml(linkUrl)}" style="color: #dc2626; text-decoration: none;">${escapeHtml(linkUrl)}</a>` : ''}
-        </p>
-        <ul style="margin: 2pt 0 0 16pt; padding: 0; font-size: 9.5pt; line-height: 1.4;">
-          <li style="margin-bottom: 2pt;"><strong>Challenge:</strong> ${escapeHtml(p.problem)}</li>
-          <li style="margin-bottom: 2pt;"><strong>Implementation:</strong> ${escapeHtml(p.whatIDid)}</li>
-          <li><strong>Verified Outcome:</strong> ${escapeHtml(p.result)} <em>(${escapeHtml(p.toolsUsed.join(', '))})</em></li>
+        <ul style="margin: 2pt 0 0 18pt; padding: 0; font-size: 9.5pt; line-height: 1.38;">
+          ${exp.highlights.map((h) => `<li style="margin-bottom: 2pt;">${escapeHtml(h)}</li>`).join('')}
         </ul>
       </div>
-    `;
-    }
-  ).join('');
-
-  const certsHtml = CERTIFICATES.map(
-    (c) => `
-      <li style="margin-bottom: 3pt;">
-        <strong>${escapeHtml(c.title)}</strong> — ${escapeHtml(c.issuer)} (${escapeHtml(c.date)})${c.credentialId ? ` · <em>${escapeHtml(c.credentialId)}</em>` : ''}
-      </li>
     `
   ).join('');
 
-  const teachingHtml = TEACHING_TOPICS.map(
-    (t) => `<li style="margin-bottom: 2pt;">${escapeHtml(t)}</li>`
-  ).join('');
+  const projectsHtml = PROJECTS.map((p) => {
+    const url = p.liveUrl || p.githubUrl || '';
+    const linkPart = url
+      ? ` <a href="${escapeHtml(url)}" style="color: #1e3a5f; text-decoration: underline;">(${escapeHtml(url)})</a>`
+      : '';
+    return `<li style="margin-bottom: 3.5pt;"><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.whatIDid)} ${escapeHtml(p.result)}${linkPart}</li>`;
+  }).join('');
 
-  const eduHtml = CV_DATA.education.map(
-    (e) => `
-      <p style="margin: 0 0 4pt 0; font-size: 10pt;">
-        <strong>${escapeHtml(e.degree)}</strong> — ${escapeHtml(e.institution)}
-        <span style="float: right; color: #52525b;">${escapeHtml(e.year)}</span>
-      </p>
+  const eduHtml = CV_DATA.education
+    .map(
+      (edu) => `
+      <div style="margin: 0 0 6pt 0;">
+        <p style="margin: 0 0 2pt 0; font-size: 10pt;">
+          <strong>${escapeHtml(edu.degree)}</strong>
+          <span style="float: right; font-style: italic; color: #1f2937;">${escapeHtml(edu.year)}</span>
+        </p>
+        <ul style="margin: 0 0 0 18pt; padding: 0; font-size: 9.5pt;">
+          <li>${escapeHtml(edu.institution)}</li>
+        </ul>
+      </div>
     `
-  ).join('');
+    )
+    .join('');
 
   const docHtml = `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(PERSONAL_INFO.fullName)} - Resume</title>
+  <title>${escapeHtml(PERSONAL_INFO.name)} - CV</title>
   <style>
-    body { font-family: Calibri, Arial, Helvetica, sans-serif; color: #09090b; margin: 0.55in 0.6in; line-height: 1.38; }
-    h1 { font-size: 20pt; margin: 0 0 2pt 0; color: #09090b; }
-    h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.8pt; color: #dc2626; border-bottom: 1.5pt solid #09090b; padding-bottom: 2pt; margin: 12pt 0 6pt 0; }
-    a { color: #09090b; }
+    body { font-family: Calibri, Arial, Helvetica, sans-serif; color: #1f2937; margin: 0.5in 0.6in; line-height: 1.38; font-size: 9.5pt; }
+    h1 { font-size: 20pt; margin: 0 0 2pt 0; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.3pt; }
+    h2 { font-size: 10pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5pt; color: #1e3a5f; border-bottom: 1.2pt solid #1e3a5f; padding-bottom: 2pt; margin: 11pt 0 6pt 0; }
+    a { color: #1f2937; }
   </style>
 </head>
 <body>
-  <div style="border-bottom: 2pt solid #dc2626; padding-bottom: 8pt; margin-bottom: 10pt;">
-    <h1>${escapeHtml(PERSONAL_INFO.fullName)}</h1>
-    <p style="margin: 0 0 4pt 0; font-size: 11pt; font-weight: bold; color: #dc2626;">${escapeHtml(PERSONAL_INFO.role)}</p>
-    <p style="margin: 0; font-size: 9pt; color: #3f3f46;">
-      ${escapeHtml(PERSONAL_INFO.location)} · ${escapeHtml(PERSONAL_INFO.email)}<br/>
-      GitHub: <a href="${escapeHtml(PERSONAL_INFO.githubProjects)}">${escapeHtml(PERSONAL_INFO.githubProjects)}</a> ·
-      LinkedIn: <a href="${escapeHtml(PERSONAL_INFO.linkedin)}">${escapeHtml(PERSONAL_INFO.linkedin)}</a> ·
-      Credly: <a href="${escapeHtml(PERSONAL_INFO.credly)}">Verified Badges</a>
+  <div style="margin-bottom: 10pt;">
+    <h1>${escapeHtml(PERSONAL_INFO.name)}</h1>
+    <p style="margin: 0 0 2pt 0; font-size: 10.5pt; font-weight: bold; color: #111827;">${escapeHtml(CV_DATA.roleLine)}</p>
+    <p style="margin: 0 0 2pt 0; font-size: 9.5pt; color: #374151;">${escapeHtml(CV_DATA.locationLine)}</p>
+    <p style="margin: 0; font-size: 9.5pt; color: #1f2937;">
+      ${escapeHtml(PERSONAL_INFO.email)} &bull;
+      <a href="${escapeHtml(PERSONAL_INFO.linkedin)}">linkedin.com/in/timi-azeez36</a> &bull;
+      <a href="${escapeHtml(PERSONAL_INFO.githubProjects)}">github.com/muhammedabdulazeez</a> &bull;
+      <a href="${escapeHtml(PERSONAL_INFO.credly)}">Credly Verified</a>
     </p>
   </div>
 
   <h2>Professional Summary</h2>
-  <p style="margin: 0; font-size: 10pt; line-height: 1.45;">${escapeHtml(CV_DATA.summary)}</p>
+  <p style="margin: 0; font-size: 9.5pt; line-height: 1.42;">${escapeHtml(CV_DATA.summary)}</p>
 
-  <h2>Technical Competencies</h2>
-  ${skillsHtml}
-
-  <h2>Cloud Security & Ethical Hacking Projects</h2>
-  ${projectsHtml}
-
-  <h2>Verified Certifications & Credentials</h2>
-  <ul style="margin: 0 0 0 16pt; padding: 0; font-size: 9.5pt; line-height: 1.4;">
+  <h2>Certifications &amp; Training (Completed)</h2>
+  <ul style="margin: 0 0 0 18pt; padding: 0; font-size: 9.5pt; line-height: 1.38;">
     ${certsHtml}
   </ul>
 
-  <h2>Cybersecurity Teaching & Community</h2>
-  <ul style="margin: 0 0 4pt 16pt; padding: 0; font-size: 9.5pt; line-height: 1.4;">
-    ${teachingHtml}
+  <h2>Technical Skills</h2>
+  <ul style="margin: 0 0 0 18pt; padding: 0; font-size: 9.5pt; line-height: 1.38;">
+    ${skillsHtml}
   </ul>
-  <p style="margin: 0; font-size: 9pt; color: #3f3f46;">
-    Technical Write-ups: <a href="${escapeHtml(PERSONAL_INFO.medium)}">${escapeHtml(PERSONAL_INFO.medium)}</a> ·
-    Practice Labs: <a href="${escapeHtml(PERSONAL_INFO.tryhackme)}">${escapeHtml(PERSONAL_INFO.tryhackme)}</a>
-  </p>
 
-  <h2>Education & Specialized Training</h2>
+  <h2>Professional Experience</h2>
+  ${experienceHtml}
+
+  <h2>Selected Security Projects</h2>
+  <ul style="margin: 0 0 0 18pt; padding: 0; font-size: 9.5pt; line-height: 1.38;">
+    ${projectsHtml}
+  </ul>
+
+  <h2>Education &amp; Professional Training</h2>
   ${eduHtml}
 </body>
 </html>`;
@@ -187,7 +184,7 @@ export function downloadResumeWordDoc(): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Muhammed_Abdulazeez_Cloud_Security_Resume.doc';
+  link.download = 'Muhammed_Abdulazeez_CV.doc';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -200,7 +197,7 @@ export function downloadResumeTextFile(): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Muhammed_Abdulazeez_Resume_ATS.txt';
+  link.download = 'Muhammed_Abdulazeez_CV_ATS.txt';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
